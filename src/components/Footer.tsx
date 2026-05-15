@@ -95,15 +95,15 @@ const Footer = () => {
               </li>
               <li className="flex items-center gap-3">
                 <Phone size={18} className="text-[#e21e26] shrink-0" />
-                <span>+237 6 99 20 07 18</span>
-              </li>
-              <li className="flex items-center gap-3">
-                <Phone size={18} className="text-[#e21e26] shrink-0" />
                 <span>+237 675 386 758</span>
               </li>
               <li className="flex items-center gap-3">
+                <Phone size={18} className="text-[#e21e26] shrink-0" />
+                <span>+237 699 598 446</span>
+              </li>
+              <li className="flex items-center gap-3">
                 <Mail size={18} className="text-[#e21e26] shrink-0" />
-                <span className="break-all">contact@bebright.com</span>
+                <span className="break-all">info.b3acdemy@gmail.com</span>
               </li>
             </ul>
           </div>
@@ -112,7 +112,7 @@ const Footer = () => {
 
         {/* Barre de pied */}
         <div className="border-t border-slate-200 pt-8 mt-8 flex flex-col md:flex-row justify-between items-center gap-4 text-[11px] font-bold text-slate-400 uppercase tracking-[0.2em]">
-          <p>© {currentYear} Be Bright Bilingual Academy.</p>
+          <p>© {currentYear} Mankis llc.</p>
           <div className="flex gap-8">
             <Link href="#" className="hover:text-slate-900 transition-colors">Mentions Légales</Link>
             <Link href="#" className="hover:text-slate-900 transition-colors">Confidentialité</Link>
