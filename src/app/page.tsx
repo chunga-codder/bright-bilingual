@@ -4,7 +4,7 @@ import Features from "@/components/Features";
 export default function Home() {
   return (
     <div className="flex flex-col min-h-screen bg-white dark:bg-black font-sans">
-      <main className="flex-grow pt-16">
+      <main className="flex-grow">
         {/* Intégration du composant Hero / Slider */}
         <AestheticSlider />
         

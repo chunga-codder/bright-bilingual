@@ -36,7 +36,7 @@ export default function RootLayout({
         {/* L'utilisation de flex-grow sur le main permet de pousser 
             le footer vers le bas si le contenu est court.
         */}
-        <main className="flex-grow">
+        <main className="flex-grow pt-16">
           {children}
         </main>
 
