@@ -35,14 +35,14 @@ const ContactPage = () => {
           {/* --- SIDEBAR INFOS --- */}
           <div className="md:col-span-4 space-y-16">
             <div className="space-y-4">
-              <p className="text-[10px] font-black uppercase tracking-[0.4em] text-slate-400">Contacts</p>
+              <p className="text-[10px] text-black uppercase tracking-[0.4em] text-slate-400">Contacts</p>
               <h3 className="text-xl font-bold lowercase tracking-tight hover:text-[#e21e26] transition-colors cursor-pointer">
                 info.b3acdemy@gmail.com
               </h3>
             </div>
             
             <div className="space-y-6">
-              <p className="text-[10px] font-black uppercase tracking-[0.4em] text-slate-400">Follow</p>
+              <p className="text-[10px] text-black uppercase tracking-[0.4em] text-slate-400">Follow</p>
               <div className="flex gap-8">
                 <FaInstagram size={20} className="text-black hover:text-[#e21e26] transition-all duration-500 cursor-pointer" />
                 <FaTwitter size={20} className="text-black hover:text-[#e21e26] transition-all duration-500 cursor-pointer" />
@@ -60,8 +60,8 @@ const ContactPage = () => {
           {/* --- FORMULAIRE DYNAMIQUE --- */}
           <div className="md:col-span-8 space-y-20">
             <header>
-              <p className="text-[10px] font-black uppercase tracking-[0.4em] text-[#e21e26] mb-6">Hire us</p>
-              <h1 className="text-5xl md:text-8xl font-black tracking-tighter text-black uppercase leading-[0.8] mb-4">
+              <p className="text-[10px] text-black uppercase tracking-[0.4em] text-[#e21e26] mb-6">Hire us</p>
+              <h1 className="text-5xl md:text-8xl text-black tracking-tighter text-black uppercase leading-[0.8] mb-4">
                 A project with <br /> be bright?
               </h1>
             </header>

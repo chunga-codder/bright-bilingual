@@ -15,7 +15,7 @@ const BentoBlogGrid = () => {
       
       {/* --- HEADER INTÉGRÉ --- */}
       <div className="flex justify-between items-center mb-10 px-2">
-        <h1 className="text-5xl md:text-6xl font-black tracking-tighter text-black uppercase">
+        <h1 className="text-5xl md:text-6xl text-black tracking-tighter text-black uppercase">
           Journal
         </h1>
         <button className="hidden md:flex items-center gap-2 px-8 py-3 bg-slate-100 rounded-full font-bold text-sm hover:bg-slate-200 transition-all">
@@ -47,7 +47,7 @@ const BentoBlogGrid = () => {
               <p className="text-sm font-bold text-slate-400 mb-4 uppercase tracking-widest">
                 Pédagogie . <span className="text-black">Immersion</span> | 15 Mai
               </p>
-              <h2 className="text-3xl md:text-4xl font-black leading-[0.95] uppercase tracking-tighter text-black">
+              <h2 className="text-3xl md:text-4xl text-black leading-[0.95] uppercase tracking-tighter text-black">
                 Pourquoi choisir <br /> le bilinguisme précoce ?
               </h2>
             </div>
@@ -79,7 +79,7 @@ const BentoBlogGrid = () => {
               </div>
             </div>
             
-            <h2 className="text-2xl md:text-3xl font-black uppercase leading-tight mb-4 tracking-tighter">
+            <h2 className="text-2xl md:text-3xl text-black uppercase leading-tight mb-4 tracking-tighter">
               L'art comme vecteur d'apprentissage
             </h2>
             <p className="text-sm font-bold text-black/60 mb-8 leading-relaxed">
@@ -112,8 +112,8 @@ const BentoBlogGrid = () => {
           />
           <div className="absolute inset-0 p-10 flex flex-col justify-start text-black z-10">
             <span className="text-sm font-bold mb-1 uppercase tracking-wider">Succès . 2026</span>
-            <span className="text-[10px] font-black mb-6 px-3 py-1 bg-white/40 rounded-full w-fit">TOP . RÉSULTATS</span>
-            <h2 className="text-3xl font-black uppercase leading-[0.9] tracking-tighter max-w-[150px]">
+            <span className="text-[10px] text-black mb-6 px-3 py-1 bg-white/40 rounded-full w-fit">TOP . RÉSULTATS</span>
+            <h2 className="text-3xl text-black uppercase leading-[0.9] tracking-tighter max-w-[150px]">
               100% de Réussite aux Examens
             </h2>
             
@@ -136,7 +136,7 @@ const BentoBlogGrid = () => {
               <Play fill="white" size={28} className="ml-1" />
             </div>
             <span className="text-[11px] font-bold tracking-widest uppercase mb-2">Immersion . 4 Min</span>
-            <h3 className="text-xl font-black uppercase tracking-tighter leading-tight">
+            <h3 className="text-xl text-black uppercase tracking-tighter leading-tight">
               Immersion : Une journée <br /> type à l'académie
             </h3>
           </div>
@@ -151,14 +151,14 @@ const BentoBlogGrid = () => {
             {['Pédagogie', 'Sports', 'Sciences', 'Arts Plastiques', 'Bilinguisme', 'Événements', 'Conseils Parents'].map((cat, i) => (
               <button 
                 key={i} 
-                className="px-5 py-2.5 bg-white/50 backdrop-blur-sm rounded-full text-[11px] font-black uppercase tracking-tight hover:bg-white hover:scale-105 transition-all duration-200"
+                className="px-5 py-2.5 bg-white/50 backdrop-blur-sm rounded-full text-[11px] text-black uppercase tracking-tight hover:bg-white hover:scale-105 transition-all duration-200"
               >
                 {cat}
               </button>
             ))}
           </div>
           <div className="mt-auto flex justify-between items-center relative z-10">
-            <span className="text-2xl font-black uppercase tracking-tighter">Explorer les thématiques</span>
+            <span className="text-2xl text-black uppercase tracking-tighter">Explorer les thématiques</span>
             <div className="w-14 h-14 bg-white rounded-full flex items-center justify-center group-hover:translate-x-3 transition-transform duration-500">
               <ArrowRight size={28} />
             </div>

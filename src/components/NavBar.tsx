@@ -91,7 +91,7 @@ const Navbar = () => {
 
           {/* Hamburger Menu Icon */}
           <button onClick={() => setIsOpen(true)} className="group flex items-center gap-2 p-1">
-            <span className="hidden md:block text-[10px] font-black uppercase tracking-[0.3em] opacity-40 group-hover:opacity-100 transition-all text-black">Menu</span>
+            <span className="hidden md:block text-[10px] text-black uppercase tracking-[0.3em] opacity-40 group-hover:opacity-100 transition-all text-black">Menu</span>
             <Bars3BottomRightIcon className="w-8 h-8 stroke-1.5 text-black group-hover:text-[#e21e26] transition-colors duration-300" />
           </button>
         </div>
@@ -116,7 +116,7 @@ const Navbar = () => {
                   height={40}
                 />
                 <button onClick={() => setIsOpen(false)} className="group flex items-center gap-3">
-                  <span className="text-black text-[10px] font-black uppercase tracking-widest opacity-40 group-hover:opacity-100 transition-all">Close</span>
+                  <span className="text-black text-[10px] text-black uppercase tracking-widest opacity-40 group-hover:opacity-100 transition-all">Close</span>
                   <div className="p-2 rounded-full border border-gray-100 group-hover:border-[#e21e26] transition-all">
                     <XMarkIcon className="w-6 h-6 text-black group-hover:text-[#e21e26] transition-colors" />
                   </div>
@@ -138,7 +138,7 @@ const Navbar = () => {
                       <Link 
                         href={link.href} 
                         onClick={() => setIsOpen(false)}
-                        className={`text-4xl sm:text-6xl font-black uppercase tracking-tighter transition-all flex items-center gap-4
+                        className={`text-4xl sm:text-6xl text-black uppercase tracking-tighter transition-all flex items-center gap-4
                           ${isActive ? 'text-[#e21e26] translate-x-4' : 'text-black hover:text-[#e21e26] hover:translate-x-4'}`}
                       >
                         {isActive && <span className="w-2 h-2 bg-[#e21e26] rounded-full" />}
@@ -167,11 +167,11 @@ const Navbar = () => {
             {/* Footer Overlay */}
             <div className="p-10 border-t border-gray-50 flex flex-col md:flex-row justify-between gap-8 bg-gray-50/50">
               <div className="space-y-2">
-                <p className="text-[10px] font-black uppercase tracking-widest text-[#e21e26]">Location</p>
+                <p className="text-[10px] text-black uppercase tracking-widest text-[#e21e26]">Location</p>
                 <p className="text-sm font-medium text-gray-600 uppercase">Bonabéri, Douala — Cameroon</p>
               </div>
               <div className="space-y-2 text-left md:text-right">
-                <p className="text-[10px] font-black uppercase tracking-widest text-[#e21e26]">Say Hello</p>
+                <p className="text-[10px] text-black uppercase tracking-widest text-[#e21e26]">Say Hello</p>
                 <p className="text-sm font-medium text-gray-600">info.b3acdemy@gmail.com</p>
               </div>
             </div>
