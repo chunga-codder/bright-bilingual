@@ -73,7 +73,7 @@ const BentoBlogGrid = () => {
           
           <div className="relative z-10 flex flex-col h-full">
             <div className="flex justify-between items-start mb-8">
-              <span className="text-sm font-bold uppercase tracking-wider">Académie . Éveil</span>
+              <span className="text-sm font-bold text-black uppercase tracking-wider">Académie . Éveil</span>
               <div className="w-12 h-12 bg-white rounded-full flex items-center justify-center shadow-md group-hover:rotate-45 transition-transform duration-500">
                 <ArrowUpRight size={24} />
               </div>
@@ -87,12 +87,12 @@ const BentoBlogGrid = () => {
             </p>
             
             <div className="mt-auto space-y-2">
-              <div className="flex justify-between items-center py-4 border-t border-black/10 group/item">
-                <span className="font-extrabold text-[13px] uppercase tracking-tighter">Menu équilibré de la cantine</span>
+              <div className="flex text-black justify-between items-center py-4 border-t border-black/10 group/item">
+                <span className="font-extrabold text-black text-[13px] uppercase tracking-tighter">Menu équilibré de la cantine</span>
                 <ArrowRight size={16} className="group-hover/item:translate-x-2 transition-transform" />
               </div>
-              <div className="flex justify-between items-center py-4 border-t border-black/10 group/item">
-                <span className="font-extrabold text-[13px] uppercase tracking-tighter">Calendrier des sorties scolaires</span>
+              <div className="flex text-black justify-between items-center py-4 border-t border-black/10 group/item">
+                <span className="font-extrabold text-black text-[13px] uppercase tracking-tighter">Calendrier des sorties scolaires</span>
                 <ArrowRight size={16} className="group-hover/item:translate-x-2 transition-transform" />
               </div>
             </div>
