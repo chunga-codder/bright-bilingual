@@ -1,0 +1,114 @@
+"use client";
+
+import React from 'react';
+import { motion } from 'framer-motion';
+import { Target, Eye, Heart } from 'lucide-react'; 
+
+const missionCards = [
+  {
+    title: "Notre Mission",
+    desc: "Offrir un environnement bilingue stimulant qui favorise l'innovation et le leadership.",
+    icon: <Target />,
+    bgColor: "bg-[#002d5b]", // Bleu Nuit
+    textColor: "text-white",
+    descColor: "text-blue-100/80",
+    gridColor: "stroke-white/10",
+    radius: "rounded-[60px_20px_60px_20px]"
+  },
+  {
+    title: "Notre Vision",
+    desc: "Être la référence d'excellence académique en Afrique centrale.",
+    icon: <Eye />,
+    bgColor: "bg-[#e21e26]", // Rouge Be Bright
+    textColor: "text-white",
+    descColor: "text-red-100/80",
+    gridColor: "stroke-white/15",
+    radius: "rounded-[20px_60px_20px_60px]"
+  },
+  {
+    title: "Nos Valeurs",
+    desc: "Discipline, Créativité, Respect mutuel et Excellence au quotidien.",
+    icon: <Heart />,
+    bgColor: "bg-[#f8f6f2]", // Blanc Cassé
+    textColor: "text-[#002d5b]",
+    descColor: "text-slate-600",
+    gridColor: "stroke-[#002d5b]/10",
+    radius: "rounded-[60px_20px_60px_20px]"
+  }
+];
+
+const AboutMission = () => {
+  return (
+    <section className="py-24 bg-white relative overflow-hidden">
+      <div className="max-w-7xl mx-auto px-6 md:px-12">
+        
+        {/* EN-TÊTE DE LA SECTION */}
+        <div className="mb-20">
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.6 }}
+            className="flex flex-col md:flex-row md:items-end justify-between gap-6"
+          >
+            <div className="max-w-2xl">
+              <h2 className="text-[#002d5b] text-4xl md:text-5xl font-bold tracking-tight leading-tight mb-4">
+                Les piliers de notre <br /> 
+                <span className="text-[#e21e26]">engagement éducatif</span>
+              </h2>
+              <div className="w-24 h-1.5 bg-[#e21e26] rounded-full" />
+            </div>
+            
+            <p className="text-slate-500 font-medium md:max-w-xs text-lg">
+              Une fondation solide pour guider chaque élève vers son plein potentiel.
+            </p>
+          </motion.div>
+        </div>
+
+        {/* GRILLE BENTO DES MISSIONS */}
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+          {missionCards.map((card, index) => (
+            <motion.div 
+              key={index}
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ delay: index * 0.1 }}
+              whileHover={{ y: -10, scale: 1.02 }}
+              className={`relative p-10 h-[380px] ${card.radius} ${card.bgColor} shadow-xl flex flex-col justify-between overflow-hidden group border border-slate-100`}
+            >
+              {/* LA GRILLE VISIBLE */}
+              <div className="absolute inset-0 pointer-events-none opacity-30 group-hover:opacity-50 transition-opacity duration-500">
+                <svg className="w-full h-full" width="100%" height="100%">
+                  <defs>
+                    <pattern id={`mission-grid-${index}`} width="35" height="35" patternUnits="userSpaceOnUse">
+                      <path d="M 35 0 L 0 0 0 35" fill="none" className={`${card.gridColor}`} strokeWidth="1" />
+                    </pattern>
+                  </defs>
+                  <rect width="100%" height="100%" fill={`url(#mission-grid-${index})`} />
+                </svg>
+              </div>
+
+              {/* Contenu supérieur */}
+              <div className="relative z-10">
+                <div className={`w-14 h-14 rounded-2xl flex items-center justify-center mb-8 text-2xl backdrop-blur-md ${card.bgColor === 'bg-[#f8f6f2]' ? 'bg-[#002d5b]/5 text-[#002d5b]' : 'bg-white/20 text-white'}`}>
+                  {card.icon}
+                </div>
+                <h3 className={`text-3xl font-bold mb-4 tracking-tight ${card.textColor}`}>
+                  {card.title}
+                </h3>
+              </div>
+
+              {/* Contenu inférieur */}
+              <p className={`relative z-10 text-base leading-relaxed font-bold ${card.descColor}`}>
+                {card.desc}
+              </p>
+            </motion.div>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+};
+
+export default AboutMission;
