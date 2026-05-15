@@ -117,7 +117,7 @@ const ContactPage = () => {
                   <input 
                     type="text" 
                     placeholder="Mohammad Reza" 
-                    className="w-full bg-transparent border-b border-slate-200 py-4 outline-none focus:border-black transition-colors font-medium text-lg placeholder:text-black/30" 
+                    className="w-full bg-transparent border-b border-slate-200 py-4 outline-none focus:border-black transition-colors font-medium text-lg placeholder:text-black" 
                   />
                 </div>
                 <div className="group relative">
@@ -125,7 +125,7 @@ const ContactPage = () => {
                   <input 
                     type="email" 
                     placeholder="info.b3acdemy@gmail.com" 
-                    className="w-full bg-transparent border-b border-slate-200 py-4 outline-none focus:border-black transition-colors font-medium text-lg placeholder:text-black/30" 
+                    className="w-full bg-transparent border-b border-slate-200 py-4 outline-none focus:border-black transition-colors font-medium text-lg placeholder:text-black" 
                   />
                 </div>
               </div>
@@ -135,7 +135,7 @@ const ContactPage = () => {
                 <textarea 
                   rows={1} 
                   placeholder="Tell us about your needs..." 
-                  className="w-full bg-transparent border-b border-slate-200 py-4 outline-none focus:border-black transition-colors font-medium text-lg resize-none placeholder:text-black/30" 
+                  className="w-full bg-transparent border-b border-slate-200 py-4 outline-none focus:border-black transition-colors font-medium text-lg resize-none placeholder:text-black" 
                 />
               </div>
 
