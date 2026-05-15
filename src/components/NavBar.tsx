@@ -172,7 +172,7 @@ const Navbar = () => {
               </div>
               <div className="space-y-2 text-left md:text-right">
                 <p className="text-[10px] font-black uppercase tracking-widest text-[#e21e26]">Say Hello</p>
-                <p className="text-sm font-medium text-gray-600">hello@be-bright.cm</p>
+                <p className="text-sm font-medium text-gray-600">info.b3acdemy@gmail.com</p>
               </div>
             </div>
           </motion.div>

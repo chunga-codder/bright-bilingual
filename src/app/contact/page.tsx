@@ -37,7 +37,7 @@ const ContactPage = () => {
             <div className="space-y-4">
               <p className="text-[10px] font-black uppercase tracking-[0.4em] text-slate-400">Contacts</p>
               <h3 className="text-xl font-bold lowercase tracking-tight hover:text-[#e21e26] transition-colors cursor-pointer">
-                hello@be-bright.cm
+                info.b3acdemy@gmail.com
               </h3>
             </div>
             
@@ -123,7 +123,7 @@ const ContactPage = () => {
                   <p className="text-[11px] font-bold text-slate-400 mb-2">Your Email</p>
                   <input 
                     type="email" 
-                    placeholder="hello@exemple.com" 
+                    placeholder="info.b3acdemy@gmail.com" 
                     className="w-full bg-transparent border-b border-slate-200 py-4 outline-none focus:border-black transition-colors font-medium text-lg placeholder:text-slate-200" 
                   />
                 </div>
