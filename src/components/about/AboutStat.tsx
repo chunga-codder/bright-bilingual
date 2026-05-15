@@ -45,7 +45,7 @@ const stats = [
 
 const AboutStats = () => {
   return (
-    <section className="py-24 px-6 bg-white relative overflow-hidden">
+    <section className="py-24 px-6 relative overflow-hidden">
       {/* Grille de fond globale pour toute la section */}
       <div className="absolute inset-0 bg-[radial-gradient(#e1e1e1_1px,transparent_1px)] [background-size:32px_32px] opacity-30 -z-10" />
 
