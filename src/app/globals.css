@@ -24,3 +24,30 @@ body {
   color: var(--foreground);
   font-family: Arial, Helvetica, sans-serif;
 }
+
+
+/* Custom Scrollbar Furtive */
+.scrollbar-furtive::-webkit-scrollbar {
+  width: 3px; /* Très fin pour rester furtif */
+  height: 3px;
+}
+
+.scrollbar-furtive::-webkit-scrollbar-track {
+  background: transparent; /* Fond invisible */
+}
+
+.scrollbar-furtive::-webkit-scrollbar-thumb {
+  background: #e21e26; /* Ton rouge Be Bright */
+  border-radius: 20px;
+  box-shadow: 0 0 10px rgba(226, 30, 38, 0.4); /* Effet de lueur subtil */
+}
+
+.scrollbar-furtive::-webkit-scrollbar-thumb:hover {
+  background: #ff2b33; /* Un rouge un peu plus vif au survol */
+}
+
+/* Pour Firefox */
+.scrollbar-furtive {
+  scrollbar-width: thin;
+  scrollbar-color: #e21e26 transparent;
+}

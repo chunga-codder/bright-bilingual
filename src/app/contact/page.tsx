@@ -4,6 +4,7 @@ import React, { useState } from 'react';
 import { motion } from 'framer-motion';
 import { FaInstagram, FaTwitter, FaPaperPlane } from 'react-icons/fa';
 import { IoLogoWhatsapp } from 'react-icons/io';
+import MapComponent from '@/components/MapComponent';
 
 const ContactPage = () => {
   const [section, setSection] = useState("maternelle");
@@ -155,7 +156,12 @@ const ContactPage = () => {
             </form>
           </div>
         </section>
-      </div>
+      </div>  
+
+        {/* --- MAP COMPONENT --- */}
+        <div className="max-w-7xl mx-auto px-6 md:px-20 lg:px-32 py-20">
+            <MapComponent />
+        </div>  
     </main>
   );
 };
