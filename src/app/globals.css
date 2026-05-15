@@ -19,6 +19,10 @@
   }
 }
 
+input{
+  color: var(--foreground);
+}
+
 body {
   background: var(--background);
   color: var(--foreground);
