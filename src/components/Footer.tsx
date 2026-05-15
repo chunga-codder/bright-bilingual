@@ -80,7 +80,6 @@ const Footer = () => {
             <h4 className="text-[#002d5b] font-bold text-lg mb-6 tracking-tight">Programmes</h4>
             <ul className="space-y-4 text-[15px]">
               <li><Link href="#" className="hover:text-[#e21e26] transition-colors">Cycle Primaire</Link></li>
-              <li><Link href="#" className="hover:text-[#e21e26] transition-colors">Cycle Secondaire</Link></li>
               <li><Link href="#" className="hover:text-[#e21e26] transition-colors">Arts & Design</Link></li>
               <li><Link href="#" className="hover:text-[#e21e26] transition-colors">Immersion Bilingue</Link></li>
             </ul>
@@ -92,11 +91,11 @@ const Footer = () => {
             <ul className="space-y-4 text-[15px]">
               <li className="flex items-start gap-3">
                 <MapPin size={20} className="text-[#e21e26] shrink-0" />
-                <span className="leading-tight">Douala, Cameroun <br /> Quartier Bonapriso</span>
+                <span className="leading-tight">Douala, Cameroun <br /> Quartier Bonaberi</span>
               </li>
               <li className="flex items-center gap-3">
                 <Phone size={18} className="text-[#e21e26] shrink-0" />
-                <span>+237 699 200 718</span>
+                <span>+237 6 99 20 07 18</span>
               </li>
               <li className="flex items-center gap-3">
                 <Phone size={18} className="text-[#e21e26] shrink-0" />
