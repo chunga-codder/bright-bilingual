@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import Image from 'next/image';
 import { ChevronLeft, ChevronRight, CornerDownLeft } from 'lucide-react';
 import { motion, AnimatePresence, Variants } from 'framer-motion';
@@ -53,6 +53,13 @@ const slides = [
 const AestheticSlider = () => {
   const [currentSlide, setCurrentSlide] = useState(0);
   const [direction, setDirection] = useState(0);
+  const timeoutRef = useRef<NodeJS.Timeout | null>(null);
+
+  const resetTimeout = () => {
+    if (timeoutRef.current) {
+      clearTimeout(timeoutRef.current);
+    }
+  };
 
   const prevSlide = () => {
     setDirection(-1);
@@ -64,7 +71,48 @@ const AestheticSlider = () => {
     setCurrentSlide((prev) => (prev === slides.length - 1 ? 0 : prev + 1));
   };
 
-  // Typage explicite des variantes pour corriger l'erreur TypeScript
+  useEffect(() => {
+    resetTimeout();
+    timeoutRef.current = setTimeout(() => {
+      setDirection(1);
+      setCurrentSlide((prev) => (prev === slides.length - 1 ? 0 : prev + 1));
+    }, 5000);
+
+    return () => {
+      resetTimeout();
+    };
+  }, [currentSlide]);
+
+  // Variantes pour l'apparition globale orchestrée (Stagger)
+  const containerVariants: Variants = {
+    hidden: { opacity: 0 },
+    visible: {
+      opacity: 1,
+      transition: {
+        staggerChildren: 0.2,
+        delayChildren: 0.1
+      }
+    }
+  };
+
+  const itemLeftVariants: Variants = {
+    hidden: { opacity: 0, x: -40 },
+    visible: { 
+      opacity: 1, 
+      x: 0, 
+      transition: { duration: 0.8, ease: [0.25, 1, 0.5, 1] } 
+    }
+  };
+
+  const itemRightVariants: Variants = {
+    hidden: { opacity: 0, x: 40 },
+    visible: { 
+      opacity: 1, 
+      x: 0, 
+      transition: { duration: 0.8, ease: [0.25, 1, 0.5, 1] } 
+    }
+  };
+
   const textVariants: Variants = {
     initial: { opacity: 0, y: 20 },
     animate: { opacity: 1, y: 0 },
@@ -96,10 +144,20 @@ const AestheticSlider = () => {
 
   return (
     <div className="bg-[#f8f6f2] py-16 md:py-24 font-sans text-slate-800 overflow-hidden">
-      <div className="max-w-7xl mx-auto px-6 md:px-12 grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
+      {/* Conteneur global animé */}
+      <motion.div 
+        className=" max-w-7xl mx-auto px-6 rounded-lg md:px-12 grid grid-cols-1 md:grid-cols-2 gap-12 items-center"
+        variants={containerVariants}
+        initial="hidden"
+        whileInView="visible"
+        viewport={{ once: true, margin: "-100px" }}
+      >
         
-        {/* Section Texte avec Transition Douce */}
-        <div className="space-y-6 flex flex-col justify-center min-h-[350px]">
+        {/* Section Texte (Apparition de la gauche) */}
+        <motion.div 
+          className="space-y-6 flex flex-col justify-center min-h-[350px]"
+          variants={itemLeftVariants}
+        >
           <AnimatePresence mode="wait">
             <motion.div
               key={currentSlide}
@@ -129,10 +187,13 @@ const AestheticSlider = () => {
               Visite Virtuelle
             </button>
           </div>
-        </div>
+        </motion.div>
 
-        {/* Section Slider d'Image avec Transition Directionnelle */}
-        <div className="relative group aspect-[4/3] rounded-3xl overflow-hidden shadow-2xl bg-white p-2 border border-slate-200">
+        {/* Section Slider (Apparition de la droite) */}
+        <motion.div 
+          className="relative group aspect-[4/3] rounded-3xl overflow-hidden shadow-2xl bg-white p-2 border border-slate-200"
+          variants={itemRightVariants}
+        >
           <div className="relative h-full w-full overflow-hidden rounded-2xl">
             <AnimatePresence initial={false} custom={direction} mode="popLayout">
               <motion.div
@@ -196,8 +257,8 @@ const AestheticSlider = () => {
             <span className="text-[10px] font-bold uppercase tracking-widest">Campus View</span>
             <CornerDownLeft size={12} />
           </div>
-        </div>
-      </div>
+        </motion.div>
+      </motion.div>
     </div>
   );
 };
