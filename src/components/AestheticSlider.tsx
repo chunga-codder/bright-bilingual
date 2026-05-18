@@ -83,81 +83,68 @@ const AestheticSlider = () => {
     };
   }, [currentSlide]);
 
-  // Variantes pour l'apparition globale orchestrée (Stagger)
-  const containerVariants: Variants = {
-    hidden: { opacity: 0 },
-    visible: {
-      opacity: 1,
-      transition: {
-        staggerChildren: 0.2,
-        delayChildren: 0.1
-      }
-    }
-  };
-
-  const itemLeftVariants: Variants = {
-    hidden: { opacity: 0, x: -40 },
-    visible: { 
-      opacity: 1, 
-      x: 0, 
-      transition: { duration: 0.8, ease: [0.25, 1, 0.5, 1] } 
-    }
-  };
-
-  const itemRightVariants: Variants = {
-    hidden: { opacity: 0, x: 40 },
-    visible: { 
-      opacity: 1, 
-      x: 0, 
-      transition: { duration: 0.8, ease: [0.25, 1, 0.5, 1] } 
-    }
-  };
-
   const textVariants: Variants = {
-    initial: { opacity: 0, y: 20 },
-    animate: { opacity: 1, y: 0 },
-    exit: { opacity: 0, y: -20 }
+    initial: { opacity: 0, y: 30 },
+    animate: { opacity: 1, y: 0, transition: { duration: 0.6, ease: [0.25, 1, 0.5, 1] } },
+    exit: { opacity: 0, y: -30, transition: { duration: 0.4 } }
   };
 
   const imageVariants: Variants = {
     initial: (direction: number) => ({
       opacity: 0,
-      scale: 1.1,
-      x: direction > 0 ? 100 : -100
+      scale: 1.08,
+      x: direction > 0 ? "100%" : "-100%"
     }),
     animate: {
       opacity: 1,
       scale: 1,
       x: 0,
       transition: { 
-        duration: 0.6, 
+        duration: 0.8, 
         ease: [0.4, 0, 0.2, 1] 
       }
     },
     exit: (direction: number) => ({
       opacity: 0,
-      scale: 0.9,
-      x: direction > 0 ? -100 : 100,
-      transition: { duration: 0.4 }
+      scale: 0.95,
+      x: direction > 0 ? "-100%" : "100%",
+      transition: { duration: 0.6 }
     })
   };
 
   return (
-    <div className="bg-[#f8f6f2] py-16 md:py-24 font-sans text-slate-800 overflow-hidden">
-      {/* Conteneur global animé */}
-      <motion.div 
-        className=" max-w-7xl mx-auto px-6 rounded-lg md:px-12 grid grid-cols-1 md:grid-cols-2 gap-12 items-center"
-        variants={containerVariants}
-        initial="hidden"
-        whileInView="visible"
-        viewport={{ once: true, margin: "-100px" }}
-      >
+    <div className="w-full h-[80vh] md:h-[90vh] min-h-[600px] relative bg-slate-950 overflow-hidden font-sans group">
+      
+      {/* Arrière-plan : Images glissantes animées */}
+      <div className="absolute inset-0 z-0">
+        <AnimatePresence initial={false} custom={direction} mode="popLayout">
+          <motion.div
+            key={currentSlide}
+            custom={direction}
+            variants={imageVariants}
+            initial="initial"
+            animate="animate"
+            exit="exit"
+            className="absolute inset-0 w-full h-full"
+          >
+            <Image
+              src={slides[currentSlide].image}
+              alt={slides[currentSlide].titleSuffix}
+              fill
+              className="object-cover opacity-50 md:opacity-60"
+              priority
+            />
+          </motion.div>
+        </AnimatePresence>
+      </div>
+
+      {/* Ombre douce cinématique adaptative (Radiale sur Mobile, Linéaire gauche/bas sur Desktop) */}
+      <div className="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/40 to-transparent md:bg-gradient-to-r md:from-slate-950/95 md:via-slate-950/50 md:to-transparent z-10" />
+
+      {/* Couche d'interaction : Contenu textuel */}
+      <div className="absolute inset-0 z-20 max-w-7xl mx-auto px-6 md:px-12 grid grid-cols-1 md:grid-cols-2 items-end md:items-center pb-12 md:pb-0">
         
-        {/* Section Texte (Apparition de la gauche) */}
-        <motion.div 
-          className="space-y-6 flex flex-col justify-center min-h-[350px]"
-          variants={itemLeftVariants}
-        >
+        <div className="space-y-6 md:space-y-8 max-w-xl">
           <AnimatePresence mode="wait">
             <motion.div
               key={currentSlide}
@@ -165,100 +152,93 @@ const AestheticSlider = () => {
               initial="initial"
               animate="animate"
               exit="exit"
-              transition={{ duration: 0.5 }}
+              className="text-white space-y-4"
             >
-              <h2 className="text-5xl md:text-6xl font-bold tracking-tight leading-[1.1]">
-                <span className="text-slate-900">{slides[currentSlide].titlePrefix}</span>
-                <span className="block text-[#e21e26]"> 
+              <h2 className="text-4xl sm:text-5xl md:text-6xl font-black tracking-tight leading-[1.1]">
+                <span>{slides[currentSlide].titlePrefix}</span>
+                <span className="block text-[#e21e26] drop-shadow-[0_4px_12px_rgba(226,30,38,0.3)]"> 
                   {slides[currentSlide].titleSuffix}
                 </span>
               </h2>
-              <p className="mt-6 text-lg text-slate-600 leading-relaxed max-w-xl">
+              <p className="text-sm sm:text-base md:text-lg text-slate-300 leading-relaxed font-light">
                 {slides[currentSlide].description}
               </p>
             </motion.div>
           </AnimatePresence>
 
-          <div className="flex gap-4 pt-4">
-            <button className="bg-slate-900 text-white px-8 py-3 rounded-full text-base font-semibold hover:bg-slate-800 transition shadow-lg flex items-center gap-2">
+          {/* Boutons d'action unifiés */}
+          <div className="flex flex-col sm:flex-row gap-4 pt-2">
+            <button className="bg-[#e21e26] hover:bg-[#c8161d] text-white px-8 py-3.5 rounded-full text-sm sm:text-base font-bold tracking-wide shadow-lg flex items-center justify-center gap-2 active:scale-95 transition-all">
               Explorer les Programmes <ChevronRight size={18} />
             </button>
-            <button className="text-slate-900 px-6 py-3 rounded-full text-base font-medium hover:bg-slate-100 transition border border-slate-200">
+            <button className="bg-white/10 backdrop-blur-md hover:bg-white/20 text-white px-8 py-3.5 rounded-full text-sm sm:text-base font-semibold border border-white/20 active:scale-95 transition-all">
               Visite Virtuelle
             </button>
           </div>
-        </motion.div>
+        </div>
+      </div>
 
-        {/* Section Slider (Apparition de la droite) */}
-        <motion.div 
-          className="relative group aspect-[4/3] rounded-3xl overflow-hidden shadow-2xl bg-white p-2 border border-slate-200"
-          variants={itemRightVariants}
-        >
-          <div className="relative h-full w-full overflow-hidden rounded-2xl">
-            <AnimatePresence initial={false} custom={direction} mode="popLayout">
-              <motion.div
-                key={currentSlide}
-                custom={direction}
-                variants={imageVariants}
-                initial="initial"
-                animate="animate"
-                exit="exit"
-                className="absolute inset-0"
-              >
-                <Image
-                  src={slides[currentSlide].image}
-                  alt={slides[currentSlide].titleSuffix}
-                  fill
-                  className="object-cover"
-                  priority
-                />
-              </motion.div>
-            </AnimatePresence>
-          </div>
+      {/* Flèches de navigation (Visibles dès le survol sur PC) */}
+      <button
+        onClick={prevSlide}
+        className="absolute left-4 md:left-6 top-1/2 -translate-y-1/2 z-30 bg-white/10 backdrop-blur-md p-3 rounded-full text-white opacity-0 group-hover:opacity-100 transition-all border border-white/10 hover:bg-[#e21e26] hover:border-[#e21e26] active:scale-90 hidden sm:block"
+      >
+        <ChevronLeft size={24} />
+      </button>
+      <button
+        onClick={nextSlide}
+        className="absolute right-4 md:right-6 top-1/2 -translate-y-1/2 z-30 bg-white/10 backdrop-blur-md p-3 rounded-full text-white opacity-0 group-hover:opacity-100 transition-all border border-white/10 hover:bg-[#e21e26] hover:border-[#e21e26] active:scale-90 hidden sm:block"
+      >
+        <ChevronRight size={24} />
+      </button>
 
-          {/* Contrôles du Slider */}
+      {/* Vignettes miniatures et indicateurs (En bas à droite) */}
+      <div className="absolute bottom-6 right-6 z-30 hidden md:flex gap-2.5 bg-black/40 backdrop-blur-md p-2 rounded-full border border-white/10">
+        {slides.map((slide, index) => (
           <button
-            onClick={prevSlide}
-            className="absolute left-6 top-1/2 -translate-y-1/2 z-20 bg-white/80 backdrop-blur-sm p-3 rounded-full shadow-md text-slate-900 opacity-0 group-hover:opacity-100 transition-all hover:bg-white active:scale-90"
+            key={index}
+            onClick={() => {
+              setDirection(index > currentSlide ? 1 : -1);
+              setCurrentSlide(index);
+            }}
+            className={`relative w-12 h-12 rounded-full overflow-hidden border-2 transition-all duration-300 ${
+              currentSlide === index 
+                ? 'border-[#e21e26] scale-110 shadow-[0_0_15px_rgba(226,30,38,0.5)]' 
+                : 'border-white/40 hover:border-white opacity-60 hover:opacity-100'
+            }`}
           >
-            <ChevronLeft size={24} />
+            <Image
+              src={slide.image}
+              alt="nav thumbnail"
+              fill
+              className="object-cover"
+            />
           </button>
-          <button
-            onClick={nextSlide}
-            className="absolute right-6 top-1/2 -translate-y-1/2 z-20 bg-white/80 backdrop-blur-sm p-3 rounded-full shadow-md text-slate-900 opacity-0 group-hover:opacity-100 transition-all hover:bg-white active:scale-90"
-          >
-            <ChevronRight size={24} />
-          </button>
+        ))}
+      </div>
 
-          {/* Mini-aperçus */}
-          <div className="absolute bottom-6 right-6 z-20 flex gap-1.5 bg-white/80 backdrop-blur-sm p-1.5 rounded-full shadow-lg border border-white/20">
-            {slides.map((slide, index) => (
-              <button
-                key={index}
-                onClick={() => {
-                  setDirection(index > currentSlide ? 1 : -1);
-                  setCurrentSlide(index);
-                }}
-                className={`relative w-10 h-10 rounded-full overflow-hidden border-2 transition-all ${
-                  currentSlide === index ? 'border-[#e21e26] scale-110 shadow-sm' : 'border-white hover:border-slate-300 opacity-60 hover:opacity-100'
-                }`}
-              >
-                <Image
-                  src={slide.image}
-                  alt="nav thumbnail"
-                  fill
-                  className="object-cover"
-                />
-              </button>
-            ))}
-          </div>
-          
-          <div className="absolute top-6 right-6 z-20 flex items-center gap-2 text-white drop-shadow-md bg-black/30 px-3 py-1 rounded-full backdrop-blur-md">
-            <span className="text-[10px] font-bold uppercase tracking-widest">Campus View</span>
-            <CornerDownLeft size={12} />
-          </div>
-        </motion.div>
-      </motion.div>
+      {/* Pagination alternative épurée pour Mobile (Dots) */}
+      <div className="absolute bottom-4 left-1/2 -translate-x-1/2 z-30 flex gap-2 md:hidden">
+        {slides.map((_, idx) => (
+          <button
+            key={idx}
+            onClick={() => {
+              setDirection(idx > currentSlide ? 1 : -1);
+              setCurrentSlide(idx);
+            }}
+            className={`h-1.5 transition-all duration-300 rounded-full ${
+              currentSlide === idx ? 'w-6 bg-[#e21e26]' : 'w-1.5 bg-white/40'
+            }`}
+          />
+        ))}
+      </div>
+      
+      {/* Badge Contextuel "Campus View" */}
+      <div className="absolute top-6 right-6 z-30 flex items-center gap-2 text-white drop-shadow-md bg-white/10 border border-white/10 px-3 py-1.5 rounded-full backdrop-blur-md">
+        <span className="text-[10px] font-bold uppercase tracking-widest text-slate-200">Campus View</span>
+        <CornerDownLeft size={12} className="text-[#e21e26]" />
+      </div>
+
     </div>
   );
 };
