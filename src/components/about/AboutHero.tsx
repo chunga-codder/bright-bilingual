@@ -3,8 +3,13 @@
 import React from 'react';
 import { motion } from 'framer-motion';
 import Image from 'next/image';
+import { useLanguage } from '@/context/LanguageContext';
+import { dictionaries } from '@/context/dictionaries';
 
 const AboutHero = () => {
+  const { lang } = useLanguage();
+  const t = dictionaries[lang].about.hero;
+
   return (
     <section className="py-20 px-6 md:px-12 max-w-7xl mx-auto overflow-hidden">
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
@@ -18,13 +23,13 @@ const AboutHero = () => {
           className="space-y-6"
         >
           <h1 className="text-4xl md:text-6xl font-bold text-[#002d5b] tracking-tight">
-            L'excellence au service de la <span className="text-[#e21e26]">créativité</span>.
+            {t.titlePrefix}<span className="text-[#e21e26]">{t.titleHighlight}</span>.
           </h1>
           <p className="text-lg text-slate-600 leading-relaxed">
-            Fondée avec la vision de transformer le paysage éducatif, Be Bright Bilingual Academy est plus qu'une école. C'est un incubateur de talents où chaque enfant est encouragé à briller par sa propre lumière.
+            {t.paragraph1}
           </p>
           <p className="text-slate-600">
-            Notre approche bilingue unique combine la rigueur académique internationale avec une sensibilisation artistique profonde.
+            {t.paragraph2}
           </p>
         </motion.div>
 
@@ -40,12 +45,11 @@ const AboutHero = () => {
           <div className="relative aspect-square w-full bg-slate-200 rounded-[80px_20px_80px_20px] overflow-hidden shadow-2xl z-10">
             <Image 
               src="/be-bright/buildings.jpeg" 
-              alt="Bâtiments de Be Bright Academy"
+              alt={t.imageAlt}
               fill
               sizes="(max-width: 768px) 100vw, 50vw"
               priority
               className="object-cover transition-transform duration-500 hover:scale-105"
-              // Si l'image échoue, on s'assure que le fond gris du parent montre que quelque chose est là
             />
           </div>
 

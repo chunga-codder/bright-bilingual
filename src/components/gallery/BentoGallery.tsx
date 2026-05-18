@@ -3,8 +3,10 @@
 import React from 'react';
 import { motion } from 'framer-motion';
 import Image from 'next/image';
+import { useLanguage } from '@/context/LanguageContext';
+import { dictionaries } from '@/context/dictionaries';
 
-// Structure de données enrichie pour la galerie
+// Structure de données de la galerie combinée avec les styles d'origine
 const galleryItems = [
   { 
     id: 1, 
@@ -17,7 +19,6 @@ const galleryItems = [
     type: 'pattern', 
     color: 'bg-[#002d5b]', 
     grid: 'stroke-white/20', 
-    text: 'Médiathèque & Innovation',
     textColor: 'text-white'
   },
   { 
@@ -37,7 +38,6 @@ const galleryItems = [
     type: 'pattern', 
     color: 'bg-[#e21e26]', 
     grid: 'stroke-white/20', 
-    text: 'Espaces Créatifs',
     textColor: 'text-white'
   },
   { 
@@ -51,7 +51,6 @@ const galleryItems = [
     type: 'pattern', 
     color: 'bg-[#f8f6f2]', 
     grid: 'stroke-[#002d5b]/10', 
-    text: 'Moments de Vie',
     textColor: 'text-[#002d5b]'
   },
   { 
@@ -68,16 +67,18 @@ const galleryItems = [
   },
   { 
     id: 10, 
-    type: 'pattern', // Changé en pattern pour éviter l'erreur d'image vide
+    type: 'pattern', 
     color: 'bg-[#f8f6f2]', 
     grid: 'stroke-[#e21e26]/10', 
-    text: 'Infrastructures Modernes',
     textColor: 'text-[#002d5b]',
     className: 'md:col-span-2 md:row-span-1' 
   },
 ];
 
 const BentoGallery = () => {
+  const { lang } = useLanguage();
+  const t = dictionaries[lang].bentoGallery;
+
   return (
     <section className="py-20 px-6 max-w-7xl mx-auto">
       <div className="grid grid-cols-1 md:grid-cols-4 gap-6 auto-rows-[250px]">
@@ -94,7 +95,7 @@ const BentoGallery = () => {
               <div className="relative w-full h-full group">
                 <Image
                   src={item.src!}
-                  alt="Infrastructure Be Bright"
+                  alt={t.imageAlt || "Infrastructure Be Bright"}
                   fill
                   sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
                   className="object-cover transition-transform duration-700 group-hover:scale-110"
@@ -121,9 +122,9 @@ const BentoGallery = () => {
                   </svg>
                 </div>
 
-                {/* Texte du bloc Pattern */}
+                {/* Texte du bloc Pattern traduit dynamiquement */}
                 <p className={`text-2xl font-bold relative z-10 leading-tight tracking-tight ${item.textColor}`}>
-                  {item.text}
+                  {t.items[i]?.text}
                 </p>
               </div>
             )}

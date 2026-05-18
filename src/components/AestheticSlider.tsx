@@ -4,56 +4,35 @@ import React, { useState, useEffect, useRef } from 'react';
 import Image from 'next/image';
 import { ChevronLeft, ChevronRight, CornerDownLeft } from 'lucide-react';
 import { motion, AnimatePresence, Variants } from 'framer-motion';
+import { useLanguage } from '@/context/LanguageContext';
+import { dictionaries } from '@/context/dictionaries';
 
-const slides = [
-  {
-    image: '/be-bright/buildings.jpeg',
-    titlePrefix: 'Trouvez',
-    titleSuffix: 'l\'école de vos rêves',
-    description: 'Créez votre propre parcours d\'excellence artistique. Notre institution vous guide pour concrétiser votre vision et développer votre esthétique unique.',
-  },
-  {
-    image: '/be-bright/mediatech.jpeg',
-    titlePrefix: 'Cultivez votre',
-    titleSuffix: 'potentiel créatif',
-    description: 'Explorez diverses disciplines artistiques sous la tutelle de mentors expérimentés. Apprenez à transformer l\'inspiration en réalisations tangibles.',
-  },
-  {
-    image: '/be-bright/student.jpeg',
-    titlePrefix: 'Rejoignez',
-    titleSuffix: 'notre communauté',
-    description: 'Connectez-vous avec d\'autres esprits créatifs, collaborez sur des projets innovants et participez à un écosystème dynamique qui soutient votre croissance.',
-  },
-  {
-    image: '/be-bright/relaxation.jpeg',
-    titlePrefix: 'Détendez-vous',
-    titleSuffix: 'dans notre environnement',
-    description: 'Profitez d\'un espace de détente et de bien-être conçu pour favoriser la relaxation et l\'inspiration.',
-  },
-  {
-    image: '/be-bright/room.jpeg',
-    titlePrefix: 'Vivez',
-    titleSuffix: 'dans notre environnement',
-    description: 'Découvrez un espace conçu pour inspirer et favoriser votre croissance artistique.',
-  },
-  {
-    image: '/be-bright/toilet.jpeg',
-    titlePrefix: 'Profitez',
-    titleSuffix: 'de nos installations',
-    description: 'Découvrez un espace conçu pour vous offrir une expérience de qualité et un confort optimal.',
-  },
-  {
-    image: '/be-bright/suitespace.jpeg',
-    titlePrefix: 'Découvrez',
-    titleSuffix: 'notre espace de vie',
-    description: 'Profitez d\'un environnement conçu pour vous offrir un confort optimal et une expérience de qualité.',
-  }
+// Structure statique immuable contenant uniquement les assets graphiques
+const SLIDE_ASSETS = [
+  { image: '/be-bright/buildings.jpeg' },
+  { image: '/be-bright/mediatech.jpeg' },
+  { image: '/be-bright/student.jpeg' },
+  { image: '/be-bright/relaxation.jpeg' },
+  { image: '/be-bright/room.jpeg' },
+  { image: '/be-bright/toilet.jpeg' },
+  { image: '/be-bright/suitespace.jpeg' }
 ];
 
 const AestheticSlider = () => {
+  const { lang } = useLanguage();
+  const t = dictionaries[lang].home;
+  
   const [currentSlide, setCurrentSlide] = useState(0);
   const [direction, setDirection] = useState(0);
   const timeoutRef = useRef<NodeJS.Timeout | null>(null);
+
+  // Fusion dynamique de l'infrastructure média avec les données linguistiques associées
+  const slides = SLIDE_ASSETS.map((asset, index) => ({
+    ...asset,
+    titlePrefix: t.heroSlider.slides[index]?.titlePrefix || "",
+    titleSuffix: t.heroSlider.slides[index]?.titleSuffix || "",
+    description: t.heroSlider.slides[index]?.description || ""
+  }));
 
   const resetTimeout = () => {
     if (timeoutRef.current) {
@@ -63,7 +42,7 @@ const AestheticSlider = () => {
 
   const prevSlide = () => {
     setDirection(-1);
-    setCurrentSlide((prev) => (prev === 0 ? slides.length - 1 : prev - 1));
+    setCurrentSlide((prev) => (prev === slides.length - 1 ? 0 : prev - 1));
   };
 
   const nextSlide = () => {
@@ -81,7 +60,7 @@ const AestheticSlider = () => {
     return () => {
       resetTimeout();
     };
-  }, [currentSlide]);
+  }, [currentSlide, slides.length]);
 
   const textVariants: Variants = {
     initial: { opacity: 0, y: 30 },
@@ -138,12 +117,11 @@ const AestheticSlider = () => {
         </AnimatePresence>
       </div>
 
-      {/* Ombre douce cinématique adaptative (Radiale sur Mobile, Linéaire gauche/bas sur Desktop) */}
+      {/* Ombre douce cinématique adaptative */}
       <div className="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/40 to-transparent md:bg-gradient-to-r md:from-slate-950/95 md:via-slate-950/50 md:to-transparent z-10" />
 
       {/* Couche d'interaction : Contenu textuel */}
       <div className="absolute inset-0 z-20 max-w-7xl mx-auto px-6 md:px-12 grid grid-cols-1 md:grid-cols-2 items-end md:items-center pb-12 md:pb-0">
-        
         <div className="space-y-6 md:space-y-8 max-w-xl">
           <AnimatePresence mode="wait">
             <motion.div
@@ -169,16 +147,16 @@ const AestheticSlider = () => {
           {/* Boutons d'action unifiés */}
           <div className="flex flex-col sm:flex-row gap-4 pt-2">
             <button className="bg-[#e21e26] hover:bg-[#c8161d] text-white px-8 py-3.5 rounded-full text-sm sm:text-base font-bold tracking-wide shadow-lg flex items-center justify-center gap-2 active:scale-95 transition-all">
-              Explorer les Programmes <ChevronRight size={18} />
+              {t.heroSlider.buttons.explore} <ChevronRight size={18} />
             </button>
             <button className="bg-white/10 backdrop-blur-md hover:bg-white/20 text-white px-8 py-3.5 rounded-full text-sm sm:text-base font-semibold border border-white/20 active:scale-95 transition-all">
-              Visite Virtuelle
+              {t.heroSlider.buttons.virtualTour}
             </button>
           </div>
         </div>
       </div>
 
-      {/* Flèches de navigation (Visibles dès le survol sur PC) */}
+      {/* Flèches de navigation */}
       <button
         onClick={prevSlide}
         className="absolute left-4 md:left-6 top-1/2 -translate-y-1/2 z-30 bg-white/10 backdrop-blur-md p-3 rounded-full text-white opacity-0 group-hover:opacity-100 transition-all border border-white/10 hover:bg-[#e21e26] hover:border-[#e21e26] active:scale-90 hidden sm:block"
@@ -192,7 +170,7 @@ const AestheticSlider = () => {
         <ChevronRight size={24} />
       </button>
 
-      {/* Vignettes miniatures et indicateurs (En bas à droite) */}
+      {/* Vignettes miniatures et indicateurs */}
       <div className="absolute bottom-6 right-6 z-30 hidden md:flex gap-2.5 bg-black/40 backdrop-blur-md p-2 rounded-full border border-white/10">
         {slides.map((slide, index) => (
           <button
@@ -233,9 +211,9 @@ const AestheticSlider = () => {
         ))}
       </div>
       
-      {/* Badge Contextuel "Campus View" */}
+      {/* Badge Contextuel "Campus View" dynamique */}
       <div className="absolute top-6 right-6 z-30 flex items-center gap-2 text-white drop-shadow-md bg-white/10 border border-white/10 px-3 py-1.5 rounded-full backdrop-blur-md">
-        <span className="text-[10px] font-bold uppercase tracking-widest text-slate-200">Campus View</span>
+        <span className="text-[10px] font-bold uppercase tracking-widest text-slate-200">{t.view}</span>
         <CornerDownLeft size={12} className="text-[#e21e26]" />
       </div>
 

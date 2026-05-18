@@ -3,47 +3,53 @@
 import React from 'react';
 import { motion } from 'framer-motion';
 import { GraduationCap, BookOpenText, Users, Award } from 'lucide-react'; 
-
-const stats = [
-  { 
-    label: "Ans d'Expérience", 
-    value: "10+", 
-    icon: <GraduationCap />,
-    bgColor: "bg-[#e21e26]", 
-    valueColor: "text-white",
-    labelColor: "text-white/80",
-    gridColor: "stroke-white/20" // Grille claire sur fond rouge
-  },
-  { 
-    label: "Taux de Réussite", 
-    value: "100%", 
-    icon: <Award />,
-    bgColor: "bg-[#f8f6f2]", 
-    valueColor: "text-[#002d5b]",
-    labelColor: "text-slate-600",
-    gridColor: "stroke-[#002d5b]/10" // Grille sombre sur fond clair
-  },
-  { 
-    label: "Enseignants Qualifiés", 
-    value: "25+", 
-    icon: <BookOpenText />,
-    bgColor: "bg-[#f8f6f2]", 
-    valueColor: "text-[#002d5b]",
-    labelColor: "text-slate-600",
-    gridColor: "stroke-[#002d5b]/10"
-  },
-  { 
-    label: "Élèves Épanouis", 
-    value: "500+", 
-    icon: <Users />,
-    bgColor: "bg-[#e21e26]", 
-    valueColor: "text-white",
-    labelColor: "text-white/80",
-    gridColor: "stroke-white/20"
-  },
-];
+import { useLanguage } from '@/context/LanguageContext';
+import { dictionaries } from '@/context/dictionaries';
 
 const AboutStats = () => {
+  const { lang } = useLanguage();
+  const t = dictionaries[lang].about.statsSection;
+
+  // Configuration structurelle couplée aux traductions dynamiques
+  const stats = [
+    { 
+      label: t.cards.experience, 
+      value: "10+", 
+      icon: <GraduationCap />,
+      bgColor: "bg-[#e21e26]", 
+      valueColor: "text-white",
+      labelColor: "text-white/80",
+      gridColor: "stroke-white/20"
+    },
+    { 
+      label: t.cards.success, 
+      value: "100%", 
+      icon: <Award />,
+      bgColor: "bg-[#f8f6f2]", 
+      valueColor: "text-[#002d5b]",
+      labelColor: "text-slate-600",
+      gridColor: "stroke-[#002d5b]/10"
+    },
+    { 
+      label: t.cards.teachers, 
+      value: "25+", 
+      icon: <BookOpenText />,
+      bgColor: "bg-[#f8f6f2]", 
+      valueColor: "text-[#002d5b]",
+      labelColor: "text-slate-600",
+      gridColor: "stroke-[#002d5b]/10"
+    },
+    { 
+      label: t.cards.students, 
+      value: "500+", 
+      icon: <Users />,
+      bgColor: "bg-[#e21e26]", 
+      valueColor: "text-white",
+      labelColor: "text-white/80",
+      gridColor: "stroke-white/20"
+    },
+  ];
+
   return (
     <section className="py-24 px-6 relative overflow-hidden">
       {/* Grille de fond globale pour toute la section */}
@@ -52,7 +58,7 @@ const AboutStats = () => {
       <div className="max-w-7xl mx-auto">
         <div className="mb-20 text-center max-w-xl mx-auto">
           <h2 className="text-[#002d5b] text-4xl md:text-5xl font-bold tracking-tight leading-tight">
-            Découvrez nos <span className="text-[#e21e26]">résultats</span> en quelques chiffres clés.
+            {t.titlePrefix}<span className="text-[#e21e26]">{t.titleHighlight}</span>{t.titleSuffix}
           </h2>
         </div>
 
@@ -71,7 +77,7 @@ const AboutStats = () => {
                 <svg className="w-full h-full" width="100%" height="100%">
                   <defs>
                     <pattern id={`grid-${i}`} width="40" height="40" patternUnits="userSpaceOnUse">
-                      <path d="M 40 0 L 0 0 0 40" fill="none" className={`${stat.gridColor}`} strokeWidth="1" />
+                      <path d="M 40 0 L 0 0 0 40" fill="none" className={stat.gridColor} strokeWidth="1" />
                     </pattern>
                   </defs>
                   <rect width="100%" height="100%" fill={`url(#grid-${i})`} />

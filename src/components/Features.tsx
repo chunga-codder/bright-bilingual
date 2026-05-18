@@ -2,41 +2,46 @@
 
 import React from 'react';
 import { motion } from 'framer-motion';
-import { FaGraduationCap, FaGlobeAmericas, FaPalette, FaMicrochip } from 'react-icons/fa';
-
-const features = [
-  {
-    icon: <FaGraduationCap className="text-3xl" />,
-    title: "Excellence Académique",
-    description: "Un programme rigoureux conçu pour stimuler la pensée critique et la réussite aux examens nationaux et internationaux.",
-    color: "bg-blue-50 text-[#002d5b]",
-    // On définit des arrondis différents pour créer la forme organique
-    radius: "rounded-[60px_20px_60px_20px]" 
-  },
-  {
-    icon: <FaGlobeAmericas className="text-3xl" />,
-    title: "Immersion Bilingue",
-    description: "Un environnement où le français et l'anglais se côtoient naturellement pour une maîtrise parfaite des deux langues.",
-    color: "bg-red-50 text-[#e21e26]",
-    radius: "rounded-[20px_60px_20px_60px]"
-  },
-  {
-    icon: <FaPalette className="text-3xl" />,
-    title: "Éveil Artistique",
-    description: "Nous croyons que l'art est essentiel au développement. Nos ateliers encouragent l'expression et la créativité pure.",
-    color: "bg-amber-50 text-amber-600",
-    radius: "rounded-[60px_20px_60px_20px]"
-  },
-  {
-    icon: <FaMicrochip className="text-3xl" />,
-    title: "Innovation & Tech",
-    description: "Intégration des outils numériques dès le plus jeune âge pour préparer nos élèves aux défis technologiques futurs.",
-    color: "bg-emerald-50 text-emerald-600",
-    radius: "rounded-[20px_60px_20px_60px]"
-  }
-];
+import { GraduationCap, Globe, Palette, Cpu } from 'lucide-react'; 
+import { useLanguage } from '@/context/LanguageContext';
+import { dictionaries } from '@/context/dictionaries';
 
 const Features = () => {
+  const { lang } = useLanguage();
+  const t = dictionaries[lang].home.featuresSection;
+
+  // Structure des cartes couplée aux traductions et icônes Lucide
+  const features = [
+    {
+      icon: <GraduationCap className="w-8 h-8" />,
+      title: t.cards.academic.title,
+      description: t.cards.academic.desc,
+      color: "bg-blue-50 text-[#002d5b]",
+      radius: "rounded-[60px_20px_60px_20px]" 
+    },
+    {
+      icon: <Globe className="w-8 h-8" />,
+      title: t.cards.bilingual.title,
+      description: t.cards.bilingual.desc,
+      color: "bg-red-50 text-[#e21e26]",
+      radius: "rounded-[20px_60px_20px_60px]"
+    },
+    {
+      icon: <Palette className="w-8 h-8" />,
+      title: t.cards.artistic.title,
+      description: t.cards.artistic.desc,
+      color: "bg-amber-50 text-amber-600",
+      radius: "rounded-[60px_20px_60px_20px]"
+    },
+    {
+      icon: <Cpu className="w-8 h-8" />,
+      title: t.cards.tech.title,
+      description: t.cards.tech.desc,
+      color: "bg-emerald-50 text-emerald-600",
+      radius: "rounded-[20px_60px_20px_60px]"
+    }
+  ];
+
   return (
     <section className="py-20 bg-white overflow-hidden">
       <div className="max-w-7xl mx-auto px-6 md:px-12">
@@ -44,10 +49,10 @@ const Features = () => {
         {/* En-tête de section */}
         <div className="text-center max-w-3xl mx-auto mb-20">
           <h2 className="text-4xl md:text-5xl font-bold text-slate-900 mb-6 tracking-tight">
-            Une éducation pensée pour <span className="text-[#e21e26]">l'avenir</span>
+            {t.titlePrefix}<span className="text-[#e21e26]">{t.titleHighlight}</span>
           </h2>
           <p className="text-lg text-slate-600 leading-relaxed">
-            À Be Bright, nous ne nous contentons pas d'enseigner. Nous inspirons chaque élève à découvrir son potentiel unique à travers quatre piliers fondamentaux.
+            {t.subtitle}
           </p>
         </div>
 
@@ -70,9 +75,10 @@ const Features = () => {
                 rotateY: index % 2 === 0 ? 5 : -5,
                 z: 20
               }}
-              // Utilisation des rayons asymétriques pour la forme "image" demandée
+              style={{ transformStyle: "preserve-3d" }}
               className={`p-10 ${feature.radius} bg-[#f8f6f2] border border-slate-100 shadow-[0_10px_40px_-15px_rgba(0,0,0,0.1)] hover:shadow-[0_20px_60px_-10px_rgba(0,0,0,0.15)] transition-shadow duration-500 group relative flex flex-col items-center text-center`}
             >
+              {/* Conteneur d'icône */}
               <div className={`w-20 h-20 rounded-2xl ${feature.color} flex items-center justify-center mb-8 group-hover:scale-110 group-hover:rotate-6 transition-all duration-500 shadow-inner`}>
                 {feature.icon}
               </div>
@@ -85,14 +91,13 @@ const Features = () => {
                 {feature.description}
               </p>
 
-              {/* Petit accent décoratif pour souligner la forme courbe */}
+              {/* Accent décoratif */}
               <div className="absolute -bottom-2 -right-2 w-24 h-24 bg-gradient-to-br from-transparent to-slate-50 opacity-0 group-hover:opacity-100 transition-opacity rounded-full -z-10" />
             </motion.div>
           ))}
         </div>
       </div>
 
-      {/* Ajout de styles personnalisés pour la perspective dans le fichier global ou via un tag style */}
       <style jsx global>{`
         .perspective-1000 {
           perspective: 1000px;

@@ -1,40 +1,60 @@
 "use client";
 
 import React from 'react';
+import { useLanguage } from '@/context/LanguageContext';
+import { dictionaries } from '@/context/dictionaries';
 
 const TuitionFees = () => {
-  const levels = [
-    { name: "Maternelle / Nursery", registration: "50,000 FCFA", tuition: "350,000 FCFA" },
-    { name: "Primaire / Primary", registration: "50,000 FCFA", tuition: "450,000 FCFA" },
-  ];
+  const { lang } = useLanguage();
+  const t = dictionaries[lang].tuitionFees;
 
   return (
-    <section className="py-20 bg-[#f8f6f2]">
+    <section className="py-20 bg-[#0a0a0a] text-white">
       <div className="max-w-5xl mx-auto px-6">
-        <div className="bg-white rounded-[40px] shadow-xl overflow-hidden border border-slate-100">
-          <div className="bg-[#002d5b] p-8 text-white text-center">
-            <h2 className="text-2xl font-bold italic">Grille des frais scolaires 2026-2027</h2>
+        <div className="bg-[#0d0d0d] rounded-[40px] shadow-2xl overflow-hidden border border-white/5 relative">
+          
+          {/* Header du tableau avec effet de lueur subtile */}
+          <div className="bg-gradient-to-r from-[#0d0d0d] via-[#e21e26]/10 to-[#0d0d0d] p-8 border-b border-white/5 text-center relative">
+            <h2 className="text-2xl font-black uppercase tracking-widest text-[#e21e26] drop-shadow-[0_0_15px_rgba(226,30,38,0.3)]">
+              {t.title}
+            </h2>
           </div>
+
           <div className="p-8 overflow-x-auto">
             <table className="w-full text-left border-collapse">
               <thead>
-                <tr className="border-b-2 border-slate-100">
-                  <th className="py-4 font-bold text-[#002d5b]">Niveau Scolaire</th>
-                  <th className="py-4 font-bold text-[#002d5b]">Inscription</th>
-                  <th className="py-4 font-bold text-[#e21e26]">Scolarité Annuelle</th>
+                <tr className="border-b border-white/10">
+                  <th className="py-4 text-xs font-black uppercase tracking-widest text-white/40">{t.headers.level}</th>
+                  <th className="py-4 text-xs font-black uppercase tracking-widest text-white/40">{t.headers.registration}</th>
+                  <th className="py-4 text-xs font-black uppercase tracking-widest text-[#e21e26]/80">{t.headers.tuition}</th>
                 </tr>
               </thead>
-              <tbody>
-                {levels.map((level, i) => (
-                  <tr key={i} className="border-b border-slate-50 hover:bg-slate-50 transition-colors">
-                    <td className="py-6 font-semibold text-slate-700">{level.name}</td>
-                    <td className="py-6 text-slate-600">{level.registration}</td>
-                    <td className="py-6 font-bold text-[#002d5b]">{level.tuition}</td>
+              <tbody className="divide-y divide-white/5">
+                {t.levels.map((level, i) => (
+                  <tr 
+                    key={i} 
+                    className="group transition-all duration-300 hover:bg-white/[0.02]"
+                  >
+                    {/* Nom du niveau scolaire */}
+                    <td className="py-6 font-black uppercase tracking-tight text-white/80 group-hover:text-white transition-colors">
+                      {level.name}
+                    </td>
+                    
+                    {/* Frais d'inscription avec lueur douce au survol */}
+                    <td className="py-6 font-semibold text-white/60 group-hover:text-white transition-colors">
+                      {level.registration}
+                    </td>
+                    
+                    {/* Scolarité annuelle mise en valeur par la propagation de la couleur */}
+                    <td className="py-6 font-black text-lg text-[#e21e26] transition-all duration-300 group-hover:drop-shadow-[0_0_12px_rgba(226,30,38,0.5)]">
+                      {level.tuition}
+                    </td>
                   </tr>
                 ))}
               </tbody>
             </table>
           </div>
+
         </div>
       </div>
     </section>

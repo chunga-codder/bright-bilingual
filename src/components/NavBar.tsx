@@ -6,19 +6,26 @@ import Image from 'next/image';
 import { usePathname } from 'next/navigation';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Bars3BottomRightIcon, XMarkIcon } from '@heroicons/react/24/outline';
-
-const navLinks = [
-  { name: 'About Us', href: '/about' },
-  { name: 'Services', href: '/services' },
-  { name: 'Admissions Fees', href: '/admissions-fees' },
-  { name: 'Blog', href: '/blog' },
-  { name: 'Gallery', href: '/gallery' },
-];
+import { Globe } from 'lucide-react';
+import { useLanguage } from '@/context/LanguageContext';
+import { dictionaries } from '@/context/dictionaries'; // Importation du dictionnaire global centralisé
 
 const Navbar = () => {
   const [isOpen, setIsOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const pathname = usePathname();
+  const { lang, toggleLanguage } = useLanguage();
+
+  // Extraction des traductions pour la navbar depuis le dictionnaire global
+  const t = dictionaries[lang].navbar;
+
+  const navLinks = [
+    { name: t.about, href: '/about' },
+    { name: t.services, href: '/services' },
+    { name: t.admissions, href: '/admissions-fees' },
+    { name: t.blog, href: '/blog' },
+    { name: t.gallery, href: '/gallery' },
+  ];
 
   // Gestion du scroll pour changer l'apparence de la navbar
   useEffect(() => {
@@ -62,7 +69,7 @@ const Navbar = () => {
             const isActive = pathname === link.href;
             return (
               <Link
-                key={link.name}
+                key={link.href}
                 href={link.href}
                 className={`relative text-[13px] tracking-widest transition-colors duration-300 ${
                     isActive ? 'text-[#e21e26]' : 'text-gray-600 hover:text-black'
@@ -82,16 +89,25 @@ const Navbar = () => {
 
         {/* ACTIONS & MOBILE TOGGLE */}
         <div className="flex items-center gap-6">
+          {/* Sélecteur de langue Global (Desktop) */}
+          <button 
+            onClick={toggleLanguage}
+            className="hidden sm:flex items-center gap-1.5 bg-black/5 hover:bg-black/10 border border-black/5 px-3 py-1.5 rounded-full text-[11px] font-bold tracking-wider transition-all active:scale-95 text-gray-700"
+          >
+            <Globe size={13} className="text-[#e21e26]" />
+            <span>{lang === 'fr' ? 'EN' : 'FR'}</span>
+          </button>
+
           <Link 
             href="/contact" 
             className="hidden sm:block bg-[#e21e26] text-white px-7 py-2.5 rounded-full text-[13px] font-bold tracking-widest hover:bg-black transition-all shadow-lg shadow-red-500/10"
           >
-            Contact Us
+            {t.contact}
           </Link>
 
           {/* Hamburger Menu Icon */}
           <button onClick={() => setIsOpen(true)} className="group flex items-center gap-2 p-1">
-            <span className="hidden md:block text-[10px] text-black uppercase tracking-[0.3em] opacity-40 group-hover:opacity-100 transition-all text-black">Menu</span>
+            <span className="hidden md:block text-[10px] text-black uppercase tracking-[0.3em] opacity-40 group-hover:opacity-100 transition-all">{t.menu}</span>
             <Bars3BottomRightIcon className="w-8 h-8 stroke-1.5 text-black group-hover:text-[#e21e26] transition-colors duration-300" />
           </button>
         </div>
@@ -115,12 +131,24 @@ const Navbar = () => {
                   width={40}
                   height={40}
                 />
-                <button onClick={() => setIsOpen(false)} className="group flex items-center gap-3">
-                  <span className="text-black text-[10px] text-black uppercase tracking-widest opacity-40 group-hover:opacity-100 transition-all">Close</span>
-                  <div className="p-2 rounded-full border border-gray-100 group-hover:border-[#e21e26] transition-all">
-                    <XMarkIcon className="w-6 h-6 text-black group-hover:text-[#e21e26] transition-colors" />
-                  </div>
-                </button>
+                
+                <div className="flex items-center gap-4">
+                  {/* Sélecteur de langue Global (Mobile Overlay) */}
+                  <button 
+                    onClick={toggleLanguage}
+                    className="flex items-center gap-1.5 bg-black/5 border border-black/5 px-3 py-1.5 rounded-full text-[11px] font-bold tracking-wider text-gray-700"
+                  >
+                    <Globe size={13} className="text-[#e21e26]" />
+                    <span>{lang === 'fr' ? 'EN' : 'FR'}</span>
+                  </button>
+
+                  <button onClick={() => setIsOpen(false)} className="group flex items-center gap-3">
+                    <span className="text-black text-[10px] uppercase tracking-widest opacity-40 group-hover:opacity-100 transition-all">{t.close}</span>
+                    <div className="p-2 rounded-full border border-gray-100 group-hover:border-[#e21e26] transition-all">
+                      <XMarkIcon className="w-6 h-6 text-black group-hover:text-[#e21e26] transition-colors" />
+                    </div>
+                  </button>
+                </div>
             </div>
 
             {/* Navigation centrale */}
@@ -130,7 +158,7 @@ const Navbar = () => {
                   const isActive = pathname === link.href;
                   return (
                     <motion.div 
-                        key={link.name} 
+                        key={link.href} 
                         initial={{ opacity: 0, y: 20 }} 
                         animate={{ opacity: 1, y: 0 }} 
                         transition={{ delay: 0.1 + i * 0.05 }}
@@ -138,7 +166,7 @@ const Navbar = () => {
                       <Link 
                         href={link.href} 
                         onClick={() => setIsOpen(false)}
-                        className={`text-4xl sm:text-6xl text-black uppercase tracking-tighter transition-all flex items-center gap-4
+                        className={`text-4xl sm:text-6xl uppercase tracking-tighter transition-all flex items-center gap-4
                           ${isActive ? 'text-[#e21e26] translate-x-4' : 'text-black hover:text-[#e21e26] hover:translate-x-4'}`}
                       >
                         {isActive && <span className="w-2 h-2 bg-[#e21e26] rounded-full" />}
@@ -158,7 +186,7 @@ const Navbar = () => {
                         onClick={() => setIsOpen(false)}
                         className="text-2xl font-bold text-gray-400 hover:text-black transition-colors"
                     >
-                        Get in touch →
+                        {t.touch}
                     </Link>
                 </motion.div>
               </nav>
@@ -167,11 +195,11 @@ const Navbar = () => {
             {/* Footer Overlay */}
             <div className="p-10 border-t border-gray-50 flex flex-col md:flex-row justify-between gap-8 bg-gray-50/50">
               <div className="space-y-2">
-                <p className="text-[10px] text-black uppercase tracking-widest text-[#e21e26]">Location</p>
+                <p className="text-[10px] uppercase tracking-widest text-[#e21e26]">{t.location}</p>
                 <p className="text-sm font-medium text-gray-600 uppercase">Bonabéri, Douala — Cameroon</p>
               </div>
               <div className="space-y-2 text-left md:text-right">
-                <p className="text-[10px] text-black uppercase tracking-widest text-[#e21e26]">Say Hello</p>
+                <p className="text-[10px] uppercase tracking-widest text-[#e21e26]">{t.hello}</p>
                 <p className="text-sm font-medium text-gray-600">info.b3acdemy@gmail.com</p>
               </div>
             </div>

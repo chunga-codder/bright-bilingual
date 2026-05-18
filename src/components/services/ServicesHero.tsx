@@ -3,8 +3,13 @@
 import React from 'react';
 import { motion } from 'framer-motion';
 import Image from 'next/image';
+import { useLanguage } from '@/context/LanguageContext';
+import { dictionaries } from '@/context/dictionaries';
 
 const ServicesHero = () => {
+  const { lang } = useLanguage();
+  const t = dictionaries[lang].servicesHero;
+
   return (
     <section className="py-20 px-6 max-w-7xl mx-auto">
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
@@ -15,10 +20,10 @@ const ServicesHero = () => {
           className="space-y-6"
         >
           <h1 className="text-4xl md:text-6xl font-bold text-[#002d5b] tracking-tight">
-            Un programme conçu pour <span className="text-[#e21e26]">l'épanouissement</span>.
+            {t.titlePrefix} <span className="text-[#e21e26]">{t.titleHighlight}</span>{t.titleSuffix}
           </h1>
           <p className="text-lg text-slate-600 leading-relaxed">
-            De la maternelle au primaire, nous combinons l'excellence académique avec des activités périscolaires riches pour former les leaders de demain.
+            {t.description}
           </p>
         </motion.div>
 
@@ -31,7 +36,7 @@ const ServicesHero = () => {
           <div className="relative h-full w-full bg-slate-100 rounded-[80px_20px_80px_20px] overflow-hidden shadow-2xl z-10">
             <Image 
               src="/be-bright/mediatech.jpeg" 
-              alt="Services éducatifs Be Bright"
+              alt={t.imageAlt}
               fill
               className="object-cover"
             />

@@ -3,41 +3,47 @@
 import React from 'react';
 import { motion } from 'framer-motion';
 import { Target, Eye, Heart } from 'lucide-react'; 
-
-const missionCards = [
-  {
-    title: "Notre Mission",
-    desc: "Offrir un environnement bilingue stimulant qui favorise l'innovation et le leadership.",
-    icon: <Target />,
-    bgColor: "bg-[#002d5b]", // Bleu Nuit
-    textColor: "text-white",
-    descColor: "text-blue-100/80",
-    gridColor: "stroke-white/10",
-    radius: "rounded-[60px_20px_60px_20px]"
-  },
-  {
-    title: "Notre Vision",
-    desc: "Être la référence d'excellence académique en Afrique centrale.",
-    icon: <Eye />,
-    bgColor: "bg-[#e21e26]", // Rouge Be Bright
-    textColor: "text-white",
-    descColor: "text-red-100/80",
-    gridColor: "stroke-white/15",
-    radius: "rounded-[20px_60px_20px_60px]"
-  },
-  {
-    title: "Nos Valeurs",
-    desc: "Discipline, Créativité, Respect mutuel et Excellence au quotidien.",
-    icon: <Heart />,
-    bgColor: "bg-[#f8f6f2]", // Blanc Cassé
-    textColor: "text-[#002d5b]",
-    descColor: "text-slate-600",
-    gridColor: "stroke-[#002d5b]/10",
-    radius: "rounded-[60px_20px_60px_20px]"
-  }
-];
+import { useLanguage } from '@/context/LanguageContext';
+import { dictionaries } from '@/context/dictionaries';
 
 const AboutMission = () => {
+  const { lang } = useLanguage();
+  const t = dictionaries[lang].about.missionSection;
+
+  // Configuration structurelle des cartes mappée avec les traductions dynamiques
+  const missionCards = [
+    {
+      title: t.cards.mission.title,
+      desc: t.cards.mission.desc,
+      icon: <Target />,
+      bgColor: "bg-[#002d5b]", // Bleu Nuit
+      textColor: "text-white",
+      descColor: "text-blue-100/80",
+      gridColor: "stroke-white/10",
+      radius: "rounded-[60px_20px_60px_20px]"
+    },
+    {
+      title: t.cards.vision.title,
+      desc: t.cards.vision.desc,
+      icon: <Eye />,
+      bgColor: "bg-[#e21e26]", // Rouge Be Bright
+      textColor: "text-white",
+      descColor: "text-red-100/80",
+      gridColor: "stroke-white/15",
+      radius: "rounded-[20px_60px_20px_60px]"
+    },
+    {
+      title: t.cards.values.title,
+      desc: t.cards.values.desc,
+      icon: <Heart />,
+      bgColor: "bg-[#f8f6f2]", // Blanc Cassé
+      textColor: "text-[#002d5b]",
+      descColor: "text-slate-600",
+      gridColor: "stroke-[#002d5b]/10",
+      radius: "rounded-[60px_20px_60px_20px]"
+    }
+  ];
+
   return (
     <section className="py-24 bg-white relative overflow-hidden">
       <div className="max-w-7xl mx-auto px-6 md:px-12">
@@ -53,14 +59,14 @@ const AboutMission = () => {
           >
             <div className="max-w-2xl">
               <h2 className="text-[#002d5b] text-4xl md:text-5xl font-bold tracking-tight leading-tight mb-4">
-                Les piliers de notre <br /> 
-                <span className="text-[#e21e26]">engagement éducatif</span>
+                {t.titlePrefix} <br /> 
+                <span className="text-[#e21e26]">{t.titleHighlight}</span>
               </h2>
               <div className="w-24 h-1.5 bg-[#e21e26] rounded-full" />
             </div>
             
             <p className="text-slate-500 font-medium md:max-w-xs text-lg">
-              Une fondation solide pour guider chaque élève vers son plein potentiel.
+              {t.subtitle}
             </p>
           </motion.div>
         </div>
@@ -82,7 +88,8 @@ const AboutMission = () => {
                 <svg className="w-full h-full" width="100%" height="100%">
                   <defs>
                     <pattern id={`mission-grid-${index}`} width="35" height="35" patternUnits="userSpaceOnUse">
-                      <path d="M 35 0 L 0 0 0 35" fill="none" className={`${card.gridColor}`} strokeWidth="1" />
+                      {/* Correction ici : strokeWidth="1" /> au lieu de strokeWidth="1"} */}
+                      <path d="M 35 0 L 0 0 0 35" fill="none" className={card.gridColor} strokeWidth="1" />
                     </pattern>
                   </defs>
                   <rect width="100%" height="100%" fill={`url(#mission-grid-${index})`} />
