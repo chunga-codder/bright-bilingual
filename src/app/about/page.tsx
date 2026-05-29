@@ -2,6 +2,7 @@ import React from 'react';
 import AboutHero from '@/components/about/AboutHero';
 import AboutStats from '@/components/about/AboutStat';
 import AboutMission from '@/components/about/AboutMission';
+import AboutPresentation from '@/components/about/AboutPresentation';
 
 const Page = () => {
   return (
@@ -11,6 +12,7 @@ const Page = () => {
         <AboutStats />
       </div>
       <AboutMission />
+      <AboutPresentation />
     </main>
   );
 };

@@ -65,7 +65,7 @@ const AboutMission = () => {
               <div className="w-24 h-1.5 bg-[#e21e26] rounded-full" />
             </div>
             
-            <p className="text-slate-500 font-medium md:max-w-xs text-lg">
+            <p className="text-slate-500 font-medium md:max-w-xs text-xs">
               {t.subtitle}
             </p>
           </motion.div>
@@ -81,14 +81,13 @@ const AboutMission = () => {
               viewport={{ once: true }}
               transition={{ delay: index * 0.1 }}
               whileHover={{ y: -10, scale: 1.02 }}
-              className={`relative p-10 h-[380px] ${card.radius} ${card.bgColor} shadow-xl flex flex-col justify-between overflow-hidden group border border-slate-100`}
+              className={`relative p-10 h-[380px] ${card.radius} ${card.bgColor} shadow-xl flex flex-col overflow-hidden group border border-slate-100`}
             >
               {/* LA GRILLE VISIBLE */}
               <div className="absolute inset-0 pointer-events-none opacity-30 group-hover:opacity-50 transition-opacity duration-500">
                 <svg className="w-full h-full" width="100%" height="100%">
                   <defs>
                     <pattern id={`mission-grid-${index}`} width="35" height="35" patternUnits="userSpaceOnUse">
-                      {/* Correction ici : strokeWidth="1" /> au lieu de strokeWidth="1"} */}
                       <path d="M 35 0 L 0 0 0 35" fill="none" className={card.gridColor} strokeWidth="1" />
                     </pattern>
                   </defs>
@@ -97,7 +96,7 @@ const AboutMission = () => {
               </div>
 
               {/* Contenu supérieur */}
-              <div className="relative z-10">
+              <div className="relative z-10 shrink-0">
                 <div className={`w-14 h-14 rounded-2xl flex items-center justify-center mb-8 text-2xl backdrop-blur-md ${card.bgColor === 'bg-[#f8f6f2]' ? 'bg-[#002d5b]/5 text-[#002d5b]' : 'bg-white/20 text-white'}`}>
                   {card.icon}
                 </div>
@@ -106,14 +105,27 @@ const AboutMission = () => {
                 </h3>
               </div>
 
-              {/* Contenu inférieur */}
-              <p className={`relative z-10 text-base leading-relaxed font-bold ${card.descColor}`}>
-                {card.desc}
-              </p>
+              {/* Contenu inférieur scrollable de manière transparente */}
+              <div className="relative z-10 flex-1 overflow-y-auto pr-1 scrollbar-hide">
+                <p className={`text-base leading-relaxed font-bold ${card.descColor}`}>
+                  {card.desc}
+                </p>
+              </div>
             </motion.div>
           ))}
         </div>
       </div>
+
+      {/* Injection globale des styles utilitaires pour masquer la barre de défilement */}
+      <style jsx global>{`
+        .scrollbar-hide::-webkit-scrollbar {
+          display: none;
+        }
+        .scrollbar-hide {
+          -ms-overflow-style: none;
+          scrollbar-width: none;
+        }
+      `}</style>
     </section>
   );
 };

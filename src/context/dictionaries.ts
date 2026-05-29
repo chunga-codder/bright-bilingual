@@ -75,8 +75,8 @@ export const dictionaries = {
 
       // Éléments du composant Features
       featuresSection: {
-        titlePrefix: "Une éducation pensée pour ",
-        titleHighlight: "l'avenir",
+        titlePrefix: "Une éducation pensée pourLa formation professionnelle qui transforme.",
+        titleHighlight: "la créativité en compétences concrètes",
         subtitle: "À Be Bright, nous ne nous contentons pas d'enseigner. Nous inspirons chaque élève à découvrir son potentiel unique à travers quatre piliers fondamentaux.",
         cards: {
           academic: {
@@ -107,8 +107,8 @@ export const dictionaries = {
       hero: {
         titlePrefix: "L'excellence au service de la ",
         titleHighlight: "créativité",
-        paragraph1: "Fondée avec la vision de transformer le paysage éducatif, Be Bright Bilingual Academy is more than just a school. It is an incubator of talents where every child is encouraged to shine by their own light.",
-        paragraph2: "Notre approche bilingue unique combine la rigueur académique internationale avec une sensibilisation artistique profonde.",
+        paragraph1: "À la Be Bright Bilingual Academy, la formation professionnelle dote nos apprenants de compétences pratiques et immédiatement opérationnelles dans les domaines de la musique, de la couture, des arts et de l'artisanat, de l'informatique, et bien plus encore. Nous combinons une formation pratique avec des applications concrètes à travers des ateliers guidés et un apprentissage par projet.",
+        paragraph2: "Nos apprenants explorent l'ingénierie du son et la performance scénique, le design de mode, la haute couture, les arts créatifs et l'artisanat, ainsi que les bases de l'informatique, le tout enseigné par des professionnels expérimentés dans des studios et des laboratoires parfaitement équipés. Notre objectif est simple : transformer la créativité et l'intérêt technique en talents employables, en donnant à chaque apprenant la confiance et le portfolio nécessaires pour se lancer dans l'apprentissage et l'entrepreneuriat dans leurs domaines de prédilection.",
         imageAlt: "Bâtiments de Be Bright Academy"
       },
       
@@ -116,7 +116,7 @@ export const dictionaries = {
       missionSection: {
         titlePrefix: "Les piliers de notre",
         titleHighlight: "engagement éducatif",
-        subtitle: "Une fondation solide pour guider chaque élève vers son plein potentiel.",
+        subtitle: "À la Be Bright Bilingual Academy, la formation professionnelle dote nos apprenants de compétences pratiques et immédiatement opérationnelles dans les domaines de la musique, de la couture, des arts et de l'artisanat, de l'informatique, et bien plus encore. Nous combinons une formation pratique avec des applications concrètes à travers des ateliers guidés et un apprentissage par projet. Nos apprenants explorent l'ingénierie du son et la performance scénique, le design de mode, la haute couture, les arts créatifs et l'artisanat, ainsi que les bases de l'informatique, le tout enseigné par des professionnels expérimentés dans des studios et des laboratoires parfaitement équipés. Notre objectif est simple : transformer la créativité et l'intérêt technique en talents employables, en donnant à chaque apprenant la confiance et le portfolio nécessaires pour se lancer dans l'apprentissage et l'entrepreneuriat dans leurs domaines de prédilection.",
         cards: {
           mission: {
             title: "Notre Mission",
@@ -124,7 +124,7 @@ export const dictionaries = {
           },
           vision: {
             title: "Notre Vision",
-            desc: "Être la référence d'excellence académique en Afrique centrale."
+            desc: "Notre vision : offrir une éducation de qualité et inclusive pour révéler les potentiels et construire un avenir plus radieux à nos apprenants.Notre mission est aussi de développer leur confiance, leur créativité, leur esprit d'innovation, leurs compétences pratiques et leur sens des responsabilités. Ainsi armés, ils pourront s'épanouir dans un monde en constante évolution et transformer positivement leurs communautés."
           },
           values: {
             title: "Nos Valeurs",
@@ -164,10 +164,10 @@ export const dictionaries = {
         share: "Partager"
       },
       directions: [
-        "Entrée principale du campus Be Bright",
-        "Suivre l'allée centrale vers le bâtiment administratif",
-        "Tourner à gauche avant les ateliers artistiques",
-        "Le laboratoire de technologie se trouve au premier étage"
+        "Douala - Bonabéri, en face de la Brigade de recherche de Ndobo",
+        "dans la rue de la Maison Verte",
+        "en allant vers Bona Bome.",
+        "Entrée principale du campus Be Bright"
       ]
     },
     // Composant Footer
@@ -327,20 +327,53 @@ bentoGallery: {
         { name: "Initiation Coding" }
       ]
     },
-    serviceFeatures: {
-      canteen: {
-        title: "Cantine Équilibrée",
-        desc: "Des repas sains préparés quotidiennement pour une croissance optimale."
-      },
-      transport: {
-        title: "Transport Sécurisé",
-        desc: "Un service de ramassage scolaire couvrant les zones clés de la ville."
-      },
-      daycare: {
-        title: "Garderie Étendue",
-        desc: "Un accueil périscolaire flexible pour accompagner les parents actifs."
-      }
+    hero: {
+    slogan: "Where Bright Futures Begin!",
+    introduction: "At B Bright School, we use modern 21st century teaching techniques to raise confident, intelligent, creative, and disciplined learners ready for the future."
+  },
+
+  // --- Clés existantes (inchangées) et nouvelles fonctionnalités ajoutées ---
+  serviceFeatures: {
+    canteen: {
+      title: "Balanced Canteen",
+      desc: "Healthy meals prepared daily to foster optimal growth and development."
     },
+    transport: {
+      title: "Safe Transport",
+      desc: "A reliable school bus service covering key areas across the city."
+    },
+    daycare: {
+      title: "Extended Daycare",
+      desc: "A flexible after-school care system designed to support busy parents."
+    },
+    // --- Nouvelles clés ajoutées en parfaite cohérence ---
+    pedagogy: {
+      title: "Digitalized Teaching",
+      desc: "Modern, learner-centered teaching techniques utilizing digital tools for the 21st century."
+    },
+    classSize: {
+      title: "Limited Class Size",
+      desc: "Small class environments to ensure personalized attention and effective learning."
+    },
+    staff: {
+      title: "Qualified Teachers",
+      desc: "Highly qualified, experienced, and deeply caring educators dedicated to student success."
+    },
+    activities: {
+      title: "Extra-Curricular Activities",
+      desc: "Engaging programs designed to discover talents and build long-term competence."
+    },
+    formation: {
+      title: "Academic & Moral Excellence",
+      desc: "An exceptional balanced formation focused on both intellectual and strong moral values."
+    }
+  },
+
+  // --- Textes de fin ---
+  cta: {
+    closing: "At B Bright School, every child is guided to learn, grow, excel, and shine.",
+    enrollment: "Enroll your child today for quality education and a brighter future!"
+  },
     servicesHero: {
       titlePrefix: "Un programme conçu pour",
       titleHighlight: "l'épanouissement",
@@ -369,6 +402,74 @@ bentoGallery: {
         submitButton: "Envoyer"
       }
     },
+
+    whyChooseBBright: {
+  hero: {
+    slogan: "Là où les esprits brillants s'éveillent !",
+    subtitle: "Bâtir des esprits brillants pour un avenir radieux",
+    introduction: "À la B Bright School, l'éducation va bien au-delà de la salle de classe. Nous préparons nos apprenants à réussir avec confiance dans le monde moderne grâce à des approches pédagogiques innovantes, centrées sur l'enfant et adaptées au 21e siècle. Notre école associe l'excellence académique, la discipline, la créativité, la technologie et les valeurs morales pour former des apprenants confiants, intelligents et responsables, prêts à relever les défis de demain."
+  },
+  title: "Pourquoi choisir la B Bright School ?",
+  pillars: {
+    techniques: {
+      title: "Techniques d'enseignement du 21e siècle",
+      desc: "Nous utilisons des méthodes pédagogiques modernes et interactives qui rendent l'apprentissage pratique, captivant et significatif.",
+      points: [
+        "Apprentissage numérisé et soutenu par la technologie",
+        "Enseignement actif et centré sur l'apprenant",
+        "Activités axées sur l'esprit critique et la résolution de problèmes",
+        "Projets de créativité et d'innovation",
+        "Recherche et apprentissage collaboratif",
+        "Pédagogie différenciée pour répondre aux besoins de chaque enfant"
+      ]
+    },
+    teachers: {
+      title: "Enseignants hautement qualifiés et passionnés",
+      desc: "Nos enseignants s'engagent à faire ressortir le meilleur de chaque apprenant grâce à un accompagnement continu, de la motivation et une attention personnalisée."
+    },
+    results: {
+      title: "Des apprenants de qualité, des résultats d'excellence",
+      desc: "La B Bright School forme des apprenants qui se démarquent partout où ils vont, car ils sont éduqués avec excellence, confiance et détermination. Ils sont :",
+      points: [
+        "Des communicateurs fluides et confiants",
+        "Des penseurs créatifs et aptes à résoudre des problèmes",
+        "Des citoyens disciplinés et respectueux",
+        "Éveillés au numérique et ouverts sur le monde",
+        "Solides sur le plan académique et droits sur le plan moral"
+      ]
+    },
+    environment: {
+      title: "Un cadre d'apprentissage propice",
+      desc: "Nous offrons un environnement sécurisé, bienveillant et stimulant où chaque enfant se sent valorisé, inspiré et motivé à apprendre."
+    },
+    holistic: {
+      title: "Éducation holistique",
+      desc: "Le développement global de l'enfant est au cœur de notre mission : sur les plans académique, social, moral, physique et émotionnel."
+    }
+  },
+  cta: {
+    tagline: "À la B Bright School, nous ne nous contentons pas d'instruire les enfants… Nous préparons les futurs leaders.",
+    closing: "Offrez à votre enfant l'opportunité d'apprendre, de grandir, de briller et de réussir dans une école où l'excellence est une tradition.",
+    enrollment: "Inscrivez votre enfant dès aujourd'hui pour une éducation de qualité et un avenir plus radieux !"
+  }
+},
+
+aboutInstitution: {
+  tagline: "Excellence Académique & Maîtrise Professionnelle",
+  titlePrefix: "Un Parcours Transformateur à la ",
+  titleHighlight: "Be Bright Bilingual Academy",
+  paragraphs: [
+    "À la Be Bright Bilingual Academy, la formation professionnelle dote nos apprenants de compétences pratiques et immédiatement opérationnelles dans les domaines de la musique, de la couture, des arts, de l'artisanat, de l'informatique, et bien plus encore. Nous combinons une formation pratique avec des applications concrètes à travers des ateliers guidés et un apprentissage par projet.",
+    "Nos apprenants explorent l'ingénierie du son et la performance scénique, le design de mode, la haute couture, les arts créatifs et l'artisanat, ainsi que les bases de l'informatique, le tout enseigné par des professionnels expérimentés dans des studios et des laboratoires parfaitement équipés.",
+    "Notre objectif est simple : transformer la créativité et l'intérêt technique en talents employables, en donnant à chaque apprenant la confiance et le portfolio nécessaires pour se lancer dans l'apprentissage et l'entrepreneuriat dans leurs domaines de prédilection."
+  ],
+  stats: {
+    music: "Son & Musique",
+    fashion: "Mode & Couture",
+    arts: "Arts & Artisanat",
+    tech: "Bases de l'Informatique"
+  }
+}
 
   },
   
@@ -446,8 +547,8 @@ bentoGallery: {
 
       // Éléments du composant Features
       featuresSection: {
-        titlePrefix: "An education designed for ",
-        titleHighlight: "the future",
+        titlePrefix: "Vocational  Education that turns creativity into",
+        titleHighlight: "career-ready skills",
         subtitle: "At Be Bright, we don't just teach. We inspire every student to discover their unique potential through four core pillars.",
         cards: {
           academic: {
@@ -478,16 +579,16 @@ bentoGallery: {
       hero: {
         titlePrefix: "Excellence at the service of ",
         titleHighlight: "creativity",
-        paragraph1: "Founded with the vision to transform the educational landscape, Be Bright Bilingual Academy is more than just a school. It is an incubator of talents where every child is encouraged to shine by their own light.",
-        paragraph2: "Our unique bilingual approach combines international academic rigor with deep artistic awareness.",
+        paragraph1: "At Be bright bilingual Academy, vocational education equips our learners with practical career - ready skills in Music, sewing,arts and crafts IT and more.We blend hands- on training with real- world application through guided workshops and project - based learning. Our Learners explore sound engineering and performance, fashion design,tailoring, creative arts and craft and foundation to IT skills all taught by experienced practitioners in well equipped studios and labs.",
+        paragraph2: "Our goal is simple: To turn creativity and technical interest into employable talent, giving every learner the confidence and portfolio to pursue apprenticeship and entrepreneurship in their chosen fields of interest.",
         imageAlt: "Be Bright Academy Buildings"
-      },
+        },
       
       // Éléments du composant AboutMission
       missionSection: {
         titlePrefix: "The pillars of our",
         titleHighlight: "educational commitment",
-        subtitle: "A solid foundation to guide every student toward their full potential.",
+        subtitle: "Building Bright Minds for a Brilliant Future At B Bright School, education goes beyond the classroom. We prepare learners to succeed confidently in the modern world through innovative, child-centered, and 21st century teaching approaches. Our school combines academic excellence, discipline, creativity, technology, and moral values to produce confident, intelligent, and responsible learners ready to face the challenges of tomorrow.",
         cards: {
           mission: {
             title: "Our Mission",
@@ -495,7 +596,7 @@ bentoGallery: {
           },
           vision: {
             title: "Our Vision",
-            desc: "To be the benchmark for academic excellence in Central Africa."
+            desc: "Our Vision is to provide inclusive quality education that unlocks potentials and build a brighter future for our learners.We also have a vision to cultivate Confidence, Creativity, innovation, practical skills and  a sense of responsibility in our learners to enable them thrive in a changing world and to positively impact their communities."
           },
           values: {
             title: "Our Values",
@@ -535,10 +636,11 @@ bentoGallery: {
         share: "Share"
       },
       directions: [
-        "Main entrance of Be Bright Campus",
-        "Follow the central path towards the administrative building",
-        "Turn left just before the artistic workshops",
-        "The technology lab is located on the first floor"
+        "Douala - Bonaberi opposite Brigade de recherche Ndobo",
+        "along the street of Maison Verre",
+        "Heading towards Bona Bome.",
+        "Main entrance of Be Bright Campus"
+
       ]
     },
     // Composant Footer
@@ -699,20 +801,49 @@ bentoGallery: {
         { name: "Intro to Coding" }
       ]
     },
+    hero: {
+    slogan: "Where Bright Futures Begin!",
+    introduction: "At B Bright School, we use modern 21st century teaching techniques to raise confident, intelligent, creative, and disciplined learners ready for the future."
+  },
     serviceFeatures: {
-      canteen: {
-        title: "Balanced Canteen",
-        desc: "Healthy meals prepared daily to foster optimal growth and development."
-      },
-      transport: {
-        title: "Safe Transport",
-        desc: "A reliable school bus service covering key areas across the city."
-      },
-      daycare: {
-        title: "Extended Daycare",
-        desc: "A flexible after-school care system designed to support busy parents."
-      }
+    canteen: {
+      title: "Balanced Canteen",
+      desc: "Healthy meals prepared daily to foster optimal growth and development."
     },
+    transport: {
+      title: "Safe Transport",
+      desc: "A reliable school bus service covering key areas across the city."
+    },
+    daycare: {
+      title: "Extended Daycare",
+      desc: "A flexible after-school care system designed to support busy parents."
+    },
+    // --- Nouvelles clés ajoutées en parfaite cohérence ---
+    pedagogy: {
+      title: "Digitalized Teaching",
+      desc: "Modern, learner-centered teaching techniques utilizing digital tools for the 21st century."
+    },
+    classSize: {
+      title: "Limited Class Size",
+      desc: "Small class environments to ensure personalized attention and effective learning."
+    },
+    staff: {
+      title: "Qualified Teachers",
+      desc: "Highly qualified, experienced, and deeply caring educators dedicated to student success."
+    },
+    activities: {
+      title: "Extra-Curricular Activities",
+      desc: "Engaging programs designed to discover talents and build long-term competence."
+    },
+    formation: {
+      title: "Academic & Moral Excellence",
+      desc: "An exceptional balanced formation focused on both intellectual and strong moral values."
+    }
+  },
+  cta: {
+    closing: "At B Bright School, every child is guided to learn, grow, excel, and shine.",
+    enrollment: "Enroll your child today for quality education and a brighter future!"
+  },
     servicesHero: {
       titlePrefix: "A curriculum designed for",
       titleHighlight: "fulfillment",
@@ -741,6 +872,72 @@ bentoGallery: {
         submitButton: "Send"
       }
     },
+    whyChooseBBright: {
+  hero: {
+    slogan: "Where Bright Futures Begin!",
+    subtitle: "Building Bright Minds for a Brilliant Future",
+    introduction: "At B Bright School, education goes beyond the classroom. We prepare learners to succeed confidently in the modern world through innovative, child-centered, and 21st century teaching approaches. Our school combines academic excellence, discipline, creativity, technology, and moral values to produce confident, intelligent, and responsible learners ready to face the challenges of tomorrow."
+  },
+  title: "Why Choose B Bright School?",
+  pillars: {
+    techniques: {
+      title: "21st Century Teaching Techniques",
+      desc: "We use modern and interactive teaching methods that make learning practical, engaging, and meaningful.",
+      points: [
+        "Digitalized and technology-supported learning",
+        "Activity-based and learner-centered teaching",
+        "Critical thinking and problem-solving activities",
+        "Creativity and innovation projects",
+        "Research and collaborative learning",
+        "Differentiated instruction to meet every child’s needs"
+      ]
+    },
+    teachers: {
+      title: "Highly Trained and Passionate Teachers",
+      desc: "Our teachers are committed to bringing out the best in every learner through continuous guidance, motivation, and personalized attention."
+    },
+    results: {
+      title: "Quality Learners, Quality Results",
+      desc: "B Bright School trains learners who stand out wherever they go because they are trained with excellence, confidence, and purpose. They are:",
+      points: [
+        "Fluent and confident communicators",
+        "Creative thinkers and problem solvers",
+        "Disciplined and respectful citizens",
+        "Digitally aware and globally minded",
+        "Academically sound and morally upright"
+      ]
+    },
+    environment: {
+      title: "Conducive Learning Environment",
+      desc: "We provide a safe, caring, and stimulating environment where every child feels valued, inspired, and motivated to learn."
+    },
+    holistic: {
+      title: "Holistic Education",
+      desc: "We develop the total child academically, socially, morally, physically, and emotionally."
+    }
+  },
+  cta: {
+    tagline: "At B Bright School, We Don’t Just Teach Children… We Prepare Future Leaders.",
+    closing: "Give your child the opportunity to learn, grow, shine, and succeed in a school where excellence is a tradition.",
+    enrollment: "Enroll your child today for quality education and a brighter future!"
+  }
+},
+aboutInstitution: {
+  tagline: "Academic Excellence & Vocational Mastery",
+  titlePrefix: "A Transformative Journey At ",
+  titleHighlight: "Be Bright Bilingual Academy",
+  paragraphs: [
+    "At Be Bright Bilingual Academy, vocational education equips our learners with practical, career-ready skills in Music, Sewing, Arts & Crafts, IT, and more. We blend hands-on training with real-world application through guided workshops and project-based learning.",
+    "Our learners explore sound engineering and performance, fashion design, tailoring, creative arts and crafts, and foundational IT skills—all taught by experienced practitioners in well-equipped studios and labs.",
+    "Our goal is simple: to turn creativity and technical interest into employable talent, giving every learner the confidence and portfolio to pursue apprenticeship and entrepreneurship in their chosen fields of interest."
+  ],
+  stats: {
+    music: "Sound & Music",
+    fashion: "Fashion & Design",
+    arts: "Arts & Crafts",
+    tech: "Foundational IT"
+  }
+},
   },
   
 
