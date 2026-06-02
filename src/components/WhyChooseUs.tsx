@@ -4,6 +4,7 @@ import React from 'react';
 import { Sparkles, GraduationCap, Target, ShieldCheck, Heart, CheckCircle2 } from 'lucide-react';
 import { useLanguage } from '@/context/LanguageContext';
 import { dictionaries } from '@/context/dictionaries';
+import { ACADEMY_MEDIA } from '@/config/media';
 
 const WhyChooseUs = () => {
   const { lang } = useLanguage();
@@ -54,7 +55,7 @@ const WhyChooseUs = () => {
           {/* --- BLOC VIDÉO INTÉGRÉ --- */}
           <div className="md:col-span-2 lg:col-span-1 bg-black/40 border border-white/5 rounded-3xl overflow-hidden shadow-2xl relative group aspect-video lg:aspect-auto lg:h-[420px] flex items-center justify-center">
             <video 
-              src="/be-bright/school-presentation.mp4" // Changez ce chemin par votre fichier vidéo
+              src={ACADEMY_MEDIA.videos.presentation} // Changez ce chemin par votre fichier vidéo
               className="w-full h-full object-cover opacity-90 group-hover:opacity-100 transition-opacity duration-500"
               controls
               autoPlay

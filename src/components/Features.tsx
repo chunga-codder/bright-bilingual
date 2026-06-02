@@ -5,6 +5,7 @@ import { motion } from 'framer-motion';
 import { GraduationCap, Globe, Palette, Cpu } from 'lucide-react'; 
 import { useLanguage } from '@/context/LanguageContext';
 import { dictionaries } from '@/context/dictionaries';
+import { ACADEMY_MEDIA } from '@/config/media';
 
 const Features = () => {
   const { lang } = useLanguage();
@@ -59,7 +60,7 @@ const Features = () => {
         {/* Layout Principal Asymétrique avec Perspective */}
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-10 lg:gap-12 items-stretch perspective-1000">
           
-          {/* --- BLOC VIDÉO ÉLÉGANT & HARMONIEUX --- */}
+          {/* --- BLOC VIDÉO ÉLÉGANT & HARMONIEUX (Via Cloudinary) --- */}
           <motion.div
             initial={{ opacity: 0, x: -40, rotateY: -10 }}
             whileInView={{ opacity: 1, x: 0, rotateY: 0 }}
@@ -70,7 +71,7 @@ const Features = () => {
             className="w-full min-h-[350px] lg:min-h-full rounded-[60px_20px_60px_20px] overflow-hidden bg-slate-900 border border-slate-100 shadow-[0_20px_50px_-20px_rgba(0,0,0,0.2)] group relative"
           >
             <video 
-              src="/be-bright/features-overview.mp4" // Remplacez par le chemin de votre vidéo
+              src={ACADEMY_MEDIA.videos.welcome3} 
               className="w-full h-full object-cover opacity-85 group-hover:opacity-100 transition-opacity duration-500 absolute inset-0"
               controls
               autoPlay

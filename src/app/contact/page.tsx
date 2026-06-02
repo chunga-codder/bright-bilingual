@@ -2,11 +2,12 @@
 
 import React, { useState } from 'react';
 import { motion } from 'framer-motion';
-import { FaInstagram, FaTwitter, FaPaperPlane } from 'react-icons/fa';
+import { FaInstagram, FaTwitter, FaPaperPlane, FaFacebook } from 'react-icons/fa';
 import { IoLogoWhatsapp } from 'react-icons/io';
 import MapComponent from '@/components/MapComponent';
 import { useLanguage } from '@/context/LanguageContext';
 import { dictionaries } from '@/context/dictionaries';
+import { ACADEMY_MEDIA } from '@/config/media';
 
 const ContactPage = () => {
   const { lang } = useLanguage();
@@ -18,6 +19,32 @@ const ContactPage = () => {
 
   const [section, setSection] = useState("maternelle");
   const [type, setType] = useState("standard");
+  
+  // Nouveaux états pour les champs du formulaire
+  const [name, setName] = useState("");
+  const [email, setEmail] = useState("");
+  const [details, setDetails] = useState("");
+
+  // Fonction de gestion de l'envoi vers WhatsApp
+  const handleSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    
+    const phoneNumber = "237675386758";
+    
+    // Construction du message textuel
+    const message = `*Nouvelle inscription / Contact - Be Bright*\n\n` +
+                    `*Nom:* ${name || "Non renseigné"}\n` +
+                    `*Email:* ${email || "Non renseigné"}\n` +
+                    `*Section choisie:* ${section.toUpperCase()}\n` +
+                    `*Type d'offre:* ${type.toUpperCase()}\n` +
+                    `*Détails:* ${details || "Aucun détail supplémentaire"}`;
+
+    // Encodage du message pour l'URL
+    const whatsappUrl = `https://wa.me/${phoneNumber}?text=${encodeURIComponent(message)}`;
+    
+    // Ouverture de WhatsApp dans un nouvel onglet
+    window.open(whatsappUrl, '_blank', 'noopener,noreferrer');
+  };
 
   return (
     <main className="min-h-screen bg-white">
@@ -25,7 +52,7 @@ const ContactPage = () => {
       {/* --- HERO AVEC IMAGE --- */}
       <section className="relative h-[45vh] w-full overflow-hidden">
         <img 
-          src="/be-bright/suitespace.jpeg" 
+          src={ACADEMY_MEDIA.images.playground3} 
           alt="Work with Be Bright"
           className="w-full h-full object-cover"
         />
@@ -46,11 +73,33 @@ const ContactPage = () => {
             
             <div className="space-y-6">
               <p className="text-[10px] uppercase tracking-[0.4em] text-slate-400">{t.sidebar.followLabel}</p>
-              <div className="flex gap-8">
-                <FaInstagram size={20} className="text-black hover:text-[#e21e26] transition-all duration-500 cursor-pointer" />
-                <FaTwitter size={20} className="text-black hover:text-[#e21e26] transition-all duration-500 cursor-pointer" />
-                <IoLogoWhatsapp size={22} className="text-black hover:text-[#25D366] transition-all duration-500 cursor-pointer" />
-              </div>
+              <div className="flex gap-8 items-center">
+  {/* Lien Facebook */}
+  <a 
+    href="https://www.facebook.com/share/1PSG8GZrWd/" 
+    target="_blank" 
+    rel="noopener noreferrer"
+    aria-label="Facebook"
+  >
+    <FaFacebook 
+      size={20} 
+      className="text-neutral-800 hover:text-[#e21e26] transition-colors duration-500 ease-out cursor-pointer" 
+    />
+  </a>
+
+  {/* Lien WhatsApp */}
+  <a 
+    href="https://wa.me/237675386758" 
+    target="_blank" 
+    rel="noopener noreferrer"
+    aria-label="WhatsApp"
+  >
+    <IoLogoWhatsapp 
+      size={22} 
+      className="text-neutral-800 hover:text-[#25D366] transition-colors duration-500 ease-out cursor-pointer" 
+    />
+  </a>
+</div>
             </div>
 
             <p className="text-xs leading-relaxed text-slate-400 font-medium max-w-[260px] italic">
@@ -69,7 +118,7 @@ const ContactPage = () => {
               </h1>
             </header>
 
-            <form className="space-y-20">
+            <form onSubmit={handleSubmit} className="space-y-20">
               
               {/* Bulles de Sélection avec propagation douce de la Brand Color */}
               <div className="space-y-8">
@@ -119,6 +168,8 @@ const ContactPage = () => {
                   <input 
                     type="text" 
                     placeholder="Mohammad Reza" 
+                    value={name}
+                    onChange={(e) => setName(e.target.value)}
                     className="w-full bg-transparent border-b border-slate-200 py-4 outline-none focus:border-black transition-colors font-medium text-lg placeholder:text-black" 
                   />
                 </div>
@@ -127,6 +178,8 @@ const ContactPage = () => {
                   <input 
                     type="email" 
                     placeholder="info.b3acdemy@gmail.com" 
+                    value={email}
+                    onChange={(e) => setEmail(e.target.value)}
                     className="w-full bg-transparent border-b border-slate-200 py-4 outline-none focus:border-black transition-colors font-medium text-lg placeholder:text-black" 
                   />
                 </div>
@@ -137,6 +190,8 @@ const ContactPage = () => {
                 <textarea 
                   rows={1} 
                   placeholder={t.form.detailsPlaceholder} 
+                  value={details}
+                  onChange={(e) => setDetails(e.target.value)}
                   className="w-full bg-transparent border-b border-slate-200 py-4 outline-none focus:border-black transition-colors font-medium text-lg resize-none placeholder:text-black" 
                 />
               </div>
@@ -144,6 +199,7 @@ const ContactPage = () => {
               {/* Bouton d'envoi Organique */}
               <div className="flex justify-center md:justify-start">
                 <motion.button 
+                  type="submit"
                   whileHover={{ scale: 1.05 }}
                   whileTap={{ scale: 0.95 }}
                   className="w-32 h-32 bg-black text-white rounded-full font-bold text-[11px] uppercase tracking-widest flex items-center justify-center relative group overflow-hidden transition-colors duration-500 hover:bg-[#e21e26]"
@@ -158,7 +214,7 @@ const ContactPage = () => {
             </form>
           </div>
         </section>
-      </div>  
+      </div>
 
       {/* --- MAP COMPONENT --- */}
       <div className="max-w-7xl mx-auto px-6 md:px-20 lg:px-32 py-20">
