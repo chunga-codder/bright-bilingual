@@ -57,34 +57,11 @@ const Features = () => {
           </p>
         </div>
 
-        {/* Layout Principal Asymétrique avec Perspective */}
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-10 lg:gap-12 items-stretch perspective-1000">
+        {/* Layout avec Perspective */}
+        <div className="space-y-16 md:space-y-20 perspective-1000">
           
-          {/* --- BLOC VIDÉO ÉLÉGANT & HARMONIEUX (Via Cloudinary) --- */}
-          <motion.div
-            initial={{ opacity: 0, x: -40, rotateY: -10 }}
-            whileInView={{ opacity: 1, x: 0, rotateY: 0 }}
-            viewport={{ once: true, margin: "-100px" }}
-            transition={{ duration: 0.8, type: "spring", stiffness: 45 }}
-            whileHover={{ scale: 1.02, rotateY: 2, z: 10 }}
-            style={{ transformStyle: "preserve-3d" }}
-            className="w-full min-h-[350px] lg:min-h-full rounded-[60px_20px_60px_20px] overflow-hidden bg-slate-900 border border-slate-100 shadow-[0_20px_50px_-20px_rgba(0,0,0,0.2)] group relative"
-          >
-            <video 
-              src={ACADEMY_MEDIA.videos.welcome3} 
-              className="w-full h-full object-cover opacity-85 group-hover:opacity-100 transition-opacity duration-500 absolute inset-0"
-              controls
-              autoPlay
-              muted
-              loop
-              playsInline
-            />
-            {/* Voile de gradient léger pour ancrer la vidéo dans la direction de la page */}
-            <div className="absolute inset-0 bg-gradient-to-t from-slate-950/40 via-transparent to-transparent pointer-events-none mix-blend-multiply" />
-          </motion.div>
-
-          {/* --- SOUS-GRILLE DES 4 CARTES EXISTANTES --- */}
-          <div className="lg:col-span-2 grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-10">
+          {/* --- GRILLE DES 4 CARTES EXISTANTES --- */}
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 md:gap-10 items-stretch">
             {features.map((feature, index) => (
               <motion.div
                 key={index}
@@ -103,7 +80,7 @@ const Features = () => {
                   z: 20
                 }}
                 style={{ transformStyle: "preserve-3d" }}
-                className={`p-10 ${feature.radius} bg-[#f8f6f2] border border-slate-100 shadow-[0_10px_40px_-15px_rgba(0,0,0,0.1)] hover:shadow-[0_20px_60px_-10px_rgba(0,0,0,0.15)] transition-shadow duration-500 group relative flex flex-col items-center text-center`}
+                className={`p-8 md:p-10 ${feature.radius} bg-[#f8f6f2] border border-slate-100 shadow-[0_10px_40px_-15px_rgba(0,0,0,0.1)] hover:shadow-[0_20px_60px_-10px_rgba(0,0,0,0.15)] transition-shadow duration-500 group relative flex flex-col items-center text-center`}
               >
                 {/* Conteneur d'icône */}
                 <div className={`w-20 h-20 rounded-2xl ${feature.color} flex items-center justify-center mb-8 group-hover:scale-110 group-hover:rotate-6 transition-all duration-500 shadow-inner`}>
@@ -123,6 +100,29 @@ const Features = () => {
               </motion.div>
             ))}
           </div>
+
+          {/* --- BLOC VIDÉO SUR SA PROGNE LIGNE (EN DERNIER) --- */}
+          <motion.div
+            initial={{ opacity: 0, y: 40, rotateX: -5 }}
+            whileInView={{ opacity: 1, y: 0, rotateX: 0 }}
+            viewport={{ once: true, margin: "-100px" }}
+            transition={{ duration: 0.9, type: "spring", stiffness: 40 }}
+            whileHover={{ scale: 1.01, rotateX: 1, z: 10 }}
+            style={{ transformStyle: "preserve-3d" }}
+            className="w-full h-[350px] sm:h-[450px] md:h-[550px] rounded-[40px_40px_40px_40px] overflow-hidden bg-slate-900 border border-slate-100 shadow-[0_25px_60px_-20px_rgba(0,0,0,0.25)] group relative"
+          >
+            <video 
+              src={ACADEMY_MEDIA.videos.welcome3} 
+              className="w-full h-full object-cover opacity-85 group-hover:opacity-100 transition-opacity duration-500 absolute inset-0"
+              controls
+              autoPlay
+              muted
+              loop
+              playsInline
+            />
+            {/* Voile de gradient léger pour ancrer la vidéo dans la direction de la page */}
+            <div className="absolute inset-0 bg-gradient-to-t from-slate-950/40 via-transparent to-transparent pointer-events-none mix-blend-multiply" />
+          </motion.div>
 
         </div>
       </div>

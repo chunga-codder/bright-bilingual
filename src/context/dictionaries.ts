@@ -547,7 +547,7 @@ aboutInstitution: {
 
       // Éléments du composant Features
       featuresSection: {
-        titlePrefix: "Vocational  Education that turns creativity into",
+        titlePrefix: "Vocational  Education that turns creativity into ",
         titleHighlight: "career-ready skills",
         subtitle: "At Be Bright, we don't just teach. We inspire every student to discover their unique potential through four core pillars.",
         cards: {
