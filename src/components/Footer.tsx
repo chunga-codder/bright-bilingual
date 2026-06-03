@@ -3,10 +3,12 @@
 import React from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
-import { FaFacebookF, FaInstagram, FaTwitter, FaLinkedinIn } from 'react-icons/fa';
+import { FaFacebookF } from 'react-icons/fa';
+import { IoLogoWhatsapp } from 'react-icons/io';
 import { Mail, Phone, MapPin } from 'lucide-react';
 import { useLanguage } from '@/context/LanguageContext';
 import { dictionaries } from '@/context/dictionaries';
+import { ACADEMY_MEDIA } from '@/config/media';
 
 const Footer = () => {
   const currentYear = new Date().getFullYear();
@@ -15,29 +17,17 @@ const Footer = () => {
 
   const socialLinks = [
     { 
-      href: "#", 
+      href: "https://www.facebook.com/share/1PSG8GZrWd/", 
       label: "Facebook", 
       icon: <FaFacebookF size={16} />, 
       hoverClasses: "hover:bg-[#1877F2] hover:text-white" 
     },
     { 
-      href: "#", 
-      label: "Instagram", 
-      icon: <FaInstagram size={16} />, 
-      hoverClasses: "hover:bg-gradient-to-tr hover:from-[#f9ce34] hover:via-[#ee2a7b] hover:to-[#6228d7] hover:text-white" 
-    },
-    { 
-      href: "#", 
-      label: "Twitter", 
-      icon: <FaTwitter size={16} />, 
-      hoverClasses: "hover:bg-[#1DA1F2] hover:text-white" 
-    },
-    { 
-      href: "#", 
-      label: "LinkedIn", 
-      icon: <FaLinkedinIn size={16} />, 
-      hoverClasses: "hover:bg-[#0077B5] hover:text-white" 
-    },
+      href: "https://wa.me/237675386758", 
+      label: "WhatsApp", 
+      icon: <IoLogoWhatsapp size={18} />, 
+      hoverClasses: "hover:bg-[#25D366] hover:text-white" 
+    }
   ];
 
   return (
@@ -48,7 +38,7 @@ const Footer = () => {
           {/* Colonne 1: Logo & Social */}
           <div className="space-y-6">
             <Image 
-              src="/be-bright/logo.jpeg" 
+              src={"/be-bright/logo.jpeg"} 
               alt="Be Bright Logo" 
               width={160} 
               height={50} 
@@ -62,14 +52,16 @@ const Footer = () => {
             {/* Social Icons avec propagation douce de la couleur d'origine de la marque */}
             <div className="flex gap-4">
               {socialLinks.map((social, idx) => (
-                <Link 
+                <a 
                   key={idx}
                   href={social.href} 
+                  target="_blank"
+                  rel="noopener noreferrer"
                   aria-label={social.label}
                   className={`p-3 bg-white rounded-full shadow-md text-slate-700 transition-all duration-300 hover:-translate-y-1 flex items-center justify-center border border-slate-100 ${social.hoverClasses}`}
                 >
                   {social.icon}
-                </Link>
+                </a>
               ))}
             </div>
           </div>
