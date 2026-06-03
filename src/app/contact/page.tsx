@@ -113,8 +113,8 @@ const ContactPage = () => {
           <div className="md:col-span-8 space-y-20">
             <header>
               <p className="text-[10px] uppercase tracking-[0.4em] text-[#e21e26] mb-6">{t.form.badge}</p>
-              <h1 className="text-5xl md:text-8xl text-black tracking-tighter uppercase leading-[0.8] mb-4">
-                {t.form.headingPrefix} <br /> {t.form.headingSuffix}
+              <h1 className="text-5xl md:text-8xl text-black tracking-tighter uppercase leading-[1.1] mb-4">
+                {t.form.headingPrefix} {t.form.headingSuffix}
               </h1>
             </header>
 
