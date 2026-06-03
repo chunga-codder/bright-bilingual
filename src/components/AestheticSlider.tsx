@@ -6,16 +6,17 @@ import { ChevronLeft, ChevronRight, CornerDownLeft } from 'lucide-react';
 import { motion, AnimatePresence, Variants } from 'framer-motion';
 import { useLanguage } from '@/context/LanguageContext';
 import { dictionaries } from '@/context/dictionaries';
+import { ACADEMY_MEDIA } from '@/config/media';
 
-// Structure statique immuable contenant uniquement les assets graphiques
+// Structure statique mappée sur l'infrastructure de configuration de vos médias
 const SLIDE_ASSETS = [
-  { image: '/be-bright/buildings.jpeg' },
-  { image: '/be-bright/mediatech.jpeg' },
-  { image: '/be-bright/student.jpeg' },
-  { image: '/be-bright/relaxation.jpeg' },
-  { image: '/be-bright/room.jpeg' },
-  { image: '/be-bright/toilet.jpeg' },
-  { image: '/be-bright/suitespace.jpeg' }
+  { image: ACADEMY_MEDIA.images.buildings },
+  { image: ACADEMY_MEDIA.images.mediaTech },
+  { image: ACADEMY_MEDIA.images.classWithStudent },
+  { image: ACADEMY_MEDIA.images.playground3 },
+  { image: ACADEMY_MEDIA.images.class6 },
+  { image: ACADEMY_MEDIA.images.toilet },
+  { image: ACADEMY_MEDIA.images.outView }
 ];
 
 const AestheticSlider = () => {
@@ -42,7 +43,7 @@ const AestheticSlider = () => {
 
   const prevSlide = () => {
     setDirection(-1);
-    setCurrentSlide((prev) => (prev === slides.length - 1 ? 0 : prev - 1));
+    setCurrentSlide((prev) => (prev === 0 ? slides.length - 1 : prev - 1));
   };
 
   const nextSlide = () => {
