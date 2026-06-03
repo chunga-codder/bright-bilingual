@@ -112,7 +112,7 @@ const Features = () => {
             className="w-full h-[350px] sm:h-[450px] md:h-[550px] rounded-[40px_40px_40px_40px] overflow-hidden bg-slate-900 border border-slate-100 shadow-[0_25px_60px_-20px_rgba(0,0,0,0.25)] group relative"
           >
             <video 
-              src={ACADEMY_MEDIA.videos.welcome3} 
+              src={ACADEMY_MEDIA.videos.presentation} 
               className="w-full h-full object-cover opacity-85 group-hover:opacity-100 transition-opacity duration-500 absolute inset-0"
               controls
               autoPlay

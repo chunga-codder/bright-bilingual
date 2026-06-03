@@ -55,7 +55,7 @@ const WhyChooseUs = () => {
           {/* --- BLOC VIDÉO CADRÉ À LA MÊME TAILLE --- */}
           <div className="w-full h-full min-h-[380px] bg-slate-950/60 border border-white/10 rounded-3xl overflow-hidden shadow-2xl relative group flex items-center justify-center">
             <video 
-              src={ACADEMY_MEDIA.videos.presentation}
+              src={ACADEMY_MEDIA.videos.welcome3}
               className="w-full h-full object-cover opacity-90 group-hover:opacity-100 transition-opacity duration-500 absolute inset-0"
               controls
               autoPlay
