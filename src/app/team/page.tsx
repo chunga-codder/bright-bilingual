@@ -121,6 +121,7 @@ export default function TeamPage() {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start border-b border-neutral-200 pb-12">
           <div className="lg:col-span-8 space-y-4">
             <div className="flex items-center gap-3 text-[10px] font-bold uppercase tracking-[0.25em] text-[#e21e26]">
+              <Sparkles size={14} />
               <span>{lang === 'fr' ? `FACULTÉ PÉDAGOGIQUE // ${currentYear}` : `PEDAGOGICAL FACULTY // ${currentYear}`}</span>
             </div>
             <h1 className="text-4xl md:text-6xl font-serif tracking-tight text-slate-950 leading-[1.05]">
@@ -137,12 +138,12 @@ export default function TeamPage() {
         </div>
 
         {/* --- CARTE LEADER REVISITÉE (Inspirée par image_a7a5a5.png) --- */}
-        <div className="max-w-4xl mx-auto border border-neutral-200/60 rounded-2xl p-8 md:p-10 transition-all duration-500 relative group">
+        <div className="max-w-4xl mx-auto bg-white border border-neutral-200/60 rounded-2xl p-8 md:p-10 shadow-sm hover:shadow-md transition-all duration-500 relative group">
           <div className="flex flex-col md:flex-row items-center md:items-start gap-8 md:gap-10">
             
-            {/* Conteneur Portrait Circulaire avec Badge Fluide */}
+            {/* Conteneur Portrait Circulaire avec Couleur Directe sur Mobile */}
             <div className="relative w-36 h-36 md:w-40 md:h-40 rounded-full bg-white p-1 shadow-md border border-neutral-100 flex-shrink-0">
-              <div className="relative w-full h-full rounded-full overflow-hidden bg-neutral-50 grayscale group-hover:grayscale-0 transition-all duration-700 ease-out">
+              <div className="relative w-full h-full rounded-full overflow-hidden bg-neutral-50 grayscale-0 md:grayscale group-hover:grayscale-0 transition-all duration-700 ease-out">
                 <Image 
                   src={leader.image}
                   alt={leader.name}
@@ -196,8 +197,8 @@ export default function TeamPage() {
                 key={member.id} 
                 className="break-inside-avoid group relative bg-white border border-neutral-200/80 rounded-2xl overflow-hidden transition-all duration-500 hover:border-neutral-400 hover:shadow-md flex flex-col justify-between"
               >
-                {/* Cadre de l'image artistique */}
-                <div className="relative w-full aspect-[4/5] overflow-hidden bg-neutral-50 border-b border-neutral-200/60 grayscale group-hover:grayscale-0 transition-all duration-1000 ease-out">
+                {/* Cadre de l'image artistique avec Couleur Directe sur Mobile */}
+                <div className="relative w-full aspect-[4/5] overflow-hidden bg-neutral-50 border-b border-neutral-200/60 grayscale-0 md:grayscale group-hover:grayscale-0 transition-all duration-1000 ease-out">
                   <Image 
                     src={member.image} 
                     alt={member.name} 
