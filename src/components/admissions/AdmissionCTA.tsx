@@ -4,6 +4,7 @@ import React from 'react';
 import { Download } from 'lucide-react';
 import { useLanguage } from '@/context/LanguageContext';
 import { dictionaries } from '@/context/dictionaries';
+import Link from 'next/link';
 
 const AdmissionCTA = () => {
   const { lang } = useLanguage();
@@ -35,9 +36,11 @@ const AdmissionCTA = () => {
             <button className="bg-white text-[#e21e26] px-10 py-4 rounded-full font-bold shadow-lg hover:bg-slate-50 transition-all flex items-center gap-2">
               <Download size={20} /> {t.buttons.download}
             </button>
-            <button className="bg-[#002d5b] text-white px-10 py-4 rounded-full font-bold shadow-lg hover:bg-[#001d3b] transition-all">
-              {t.buttons.contact}
-            </button>
+            <Link href="/contact">
+  <button className="bg-[#002d5b] text-white px-10 py-4 rounded-full font-bold shadow-lg hover:bg-[#001d3b] transition-all flex items-center justify-center">
+    {t.buttons.contact}
+  </button>
+</Link>
           </div>
         </div>
       </div>

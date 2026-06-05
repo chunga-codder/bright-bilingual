@@ -74,7 +74,7 @@ const Footer = () => {
               <li><Link href="/team" className="hover:text-[#e21e26] transition-colors">{t.links.team}</Link></li>
               <li><Link href="/admissions-fees" className="hover:text-[#e21e26] transition-colors">{t.links.admissions}</Link></li>
               <li><Link href="/yearbook" className="hover:text-[#e21e26] transition-colors">{t.links.yearbook}</Link></li>
-              <li><Link href="/links" className="hover:text-[#e21e26] transition-colors">{t.links.resources}</Link></li>
+              {/* <li><Link href="/links" className="hover:text-[#e21e26] transition-colors">{t.links.resources}</Link></li> */}
             </ul>
           </div>
 

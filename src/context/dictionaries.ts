@@ -225,8 +225,9 @@ tuitionFees: {
     tuition: "Scolarité Annuelle"
   },
   levels: [
-    { name: "Maternelle / Nursery", registration: "50 000 FCFA", tuition: "350 000 FCFA" },
-    { name: "Primaire / Primary", registration: "50 000 FCFA", tuition: "450 000 FCFA" }
+    { name: "Maternelle / Nursery", registration: "50 000 FCFA", tuition: "370 000 FCFA" },
+    { name: "Primaire / Primary", registration: "50 000 FCFA", tuition: "350 000 FCFA" },
+    { name: "Primaire 6", registration: "50 000 FCFA", tuition: "450 000 FCFA" }
   ]
 },
 
@@ -700,8 +701,9 @@ tuitionFees: {
     tuition: "Annual Tuition"
   },
   levels: [
-    { name: "Maternelle / Nursery", registration: "50,000 FCFA", tuition: "350,000 FCFA" },
-    { name: "Primaire / Primary", registration: "50,000 FCFA", tuition: "450,000 FCFA" }
+    { name: "Maternelle / Nursery", registration: "50,000 FCFA", tuition: "370,000 FCFA" },
+    { name: "Primaire / Primary", registration: "50,000 FCFA", tuition: "350,000 FCFA" },
+    { name: "Primaire 6", registration: "50,000 FCFA", tuition: "450,000 FCFA" }
   ]
 },
 

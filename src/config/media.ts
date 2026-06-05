@@ -40,6 +40,18 @@ export const ACADEMY_MEDIA = {
   },
   
   images: {
+    // Membres du Staff Be Bright Academy
+    staff: {
+      bbba:            getImageUrl("BBBA_zxaebw"),
+      grade1:          getImageUrl("grade_1_wxxtpk"),
+      grade4:          getImageUrl("grade_4_v7pi6s"),
+      coordinator:     getImageUrl("coordinator_ify6ly"),
+      kindergarten:    getImageUrl("kindergarten_zv8p98"),
+      grade3Needlework: getImageUrl("grade_three_needlework_ssexnu"),
+      pedagogicCoach:  getImageUrl("Pedagogic__coach_iaa3bq"),
+      grade6:          getImageUrl("grade_6_q8nfy8"),
+    },
+
     // Salles d'apprentissage, Technologie & Ateliers
     music:           getImageUrl("music_vgdyu2"),
     music2:          getImageUrl("music2_o5xsbi"),
