@@ -9,7 +9,6 @@ import {
   BookOpen, 
   Scissors, 
   Baby, 
-  Sparkles, 
   Smile, 
   Compass,
   MapPin,
@@ -121,7 +120,6 @@ export default function TeamPage() {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start border-b border-neutral-200 pb-12">
           <div className="lg:col-span-8 space-y-4">
             <div className="flex items-center gap-3 text-[10px] font-bold uppercase tracking-[0.25em] text-[#e21e26]">
-              <Sparkles size={14} />
               <span>{lang === 'fr' ? `FACULTÉ PÉDAGOGIQUE // ${currentYear}` : `PEDAGOGICAL FACULTY // ${currentYear}`}</span>
             </div>
             <h1 className="text-4xl md:text-6xl font-serif tracking-tight text-slate-950 leading-[1.05]">
