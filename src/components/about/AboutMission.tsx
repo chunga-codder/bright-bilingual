@@ -48,16 +48,16 @@ const AboutMission = () => {
     <section className="py-24 bg-white relative overflow-hidden">
       <div className="max-w-7xl mx-auto px-6 md:px-12">
         
-        {/* EN-TÊTE DE LA SECTION */}
+        {/* EN-TÊTE DE LA SECTION (Titre en haut, Description juste en dessous) */}
         <div className="mb-20">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.6 }}
-            className="flex flex-col md:flex-row md:items-end justify-between gap-6"
+            className="space-y-6 max-w-4xl"
           >
-            <div className="max-w-2xl">
+            <div>
               <h2 className="text-[#002d5b] text-4xl md:text-5xl font-bold tracking-tight leading-tight mb-4">
                 {t.titlePrefix} <br /> 
                 <span className="text-[#e21e26]">{t.titleHighlight}</span>
@@ -65,7 +65,8 @@ const AboutMission = () => {
               <div className="w-24 h-1.5 bg-[#e21e26] rounded-full" />
             </div>
             
-            <p className="text-slate-500 font-medium md:max-w-xs text-xs">
+            {/* Le texte descriptif vient se placer en dessous sur sa propre ligne */}
+            <p className="text-slate-500 font-medium text-base md:text-lg max-w-2xl leading-relaxed pt-2">
               {t.subtitle}
             </p>
           </motion.div>

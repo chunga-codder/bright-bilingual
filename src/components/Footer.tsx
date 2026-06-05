@@ -114,12 +114,8 @@ const Footer = () => {
         </div>
 
         {/* Barre de pied */}
-        <div className="border-t border-slate-200 pt-8 mt-8 flex flex-col md:flex-row justify-between items-center gap-4 text-[11px] font-bold text-slate-400 uppercase tracking-[0.2em]">
-          <p>© {currentYear} Mankis llc.</p>
-          <div className="flex gap-8">
-            <Link href="#" className="hover:text-slate-900 transition-colors">{t.links.legal}</Link>
-            <Link href="#" className="hover:text-slate-900 transition-colors">{t.links.privacy}</Link>
-          </div>
+        <div className="border-t border-slate-200 pt-8 mt-8 flex flex-col md:flex-row justify-center items-center gap-4 text-[11px] font-bold text-slate-400 uppercase tracking-[0.2em]">
+          <p>© {currentYear} Mankis</p>
         </div>
       </div>
     </footer>

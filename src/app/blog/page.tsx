@@ -1,6 +1,5 @@
 import React from 'react';
 import BlogHero from '@/components/blog/BlogHero';
-import FeaturedPost from '@/components/blog/FeaturedPost';
 import BlogGrid from '@/components/blog/BentoGrid';
 
 export const metadata = {
