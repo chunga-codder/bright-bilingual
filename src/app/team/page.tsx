@@ -138,7 +138,7 @@ export default function TeamPage() {
         </div>
 
         {/* --- CARTE LEADER REVISITÉE (Inspirée par image_a7a5a5.png) --- */}
-        <div className="max-w-4xl mx-auto bg-white border border-neutral-200/60 rounded-2xl p-8 md:p-10 shadow-sm hover:shadow-md transition-all duration-500 relative group">
+        <div className="max-w-4xl mx-auto border border-neutral-200/60 rounded-2xl p-8 md:p-10 transition-all duration-500 relative group">
           <div className="flex flex-col md:flex-row items-center md:items-start gap-8 md:gap-10">
             
             {/* Conteneur Portrait Circulaire avec Couleur Directe sur Mobile */}
