@@ -70,18 +70,18 @@ const BentoBlogGrid = () => {
 
         {/* --- ZONE TEXTE / ÉDITORIAL --- */}
         <motion.div whileHover={{ y: -5 }} className="aspect-square bg-[#d9f99d] rounded-[40px] p-8 flex flex-col justify-between shadow-sm">
-          <h2 className="text-2xl uppercase tracking-tighter">{t.articleArt.title}</h2>
+          <h2 className="text-2xl uppercase tracking-tighter text-black">{t.articleArt.title}</h2>
           <p className="text-xs font-bold text-black/60">{t.articleArt.desc}</p>
           <div className="w-10 h-10 bg-white rounded-full flex items-center justify-center">
             <ArrowUpRight size={20} />
           </div>
-        </motion.div>
+        </motion.div> 
 
         <motion.div whileHover={{ y: -5 }} className="aspect-square bg-[#c7d2fe] rounded-[40px] p-8 flex flex-col justify-between shadow-sm">
           <h2 className="text-2xl uppercase tracking-tighter">{t.exploreTopics}</h2>
           <div className="flex flex-wrap gap-2">
             {t.categories.map((cat, i) => (
-              <span key={i} className="px-3 py-1 bg-white/50 rounded-full text-[10px] font-bold uppercase">{cat}</span>
+              <span key={i} className="px-3 py-1 bg-white/50 rounded-full text-[10px] font-bold uppercase text-black">{cat}</span>
             ))}
           </div>
         </motion.div>
