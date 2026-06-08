@@ -655,7 +655,7 @@ fr: {
     },
     // Composant Footer
     footer: {
-      description: "Educational Excellence At The Heart Of Creativity. We Train The Leaders Of Tomorrow In A Bilingual And Innovative Environment.",
+      description: "Educational Excellence In The Heart Of Creativity. We Train The Leaders Of Tomorrow In A Bilingual And Innovative Environment.",
       titles: {
         navigation: "Navigation",
         programs: "Programs",
