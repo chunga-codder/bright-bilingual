@@ -56,7 +56,7 @@ const BentoBlogGrid = () => {
             <Image src={ACADEMY_MEDIA.images.mediaTech} alt={t.articleBilingual.title} fill className="object-cover" />
           </div>
           <div className="p-6">
-            <p className="text-[10px] font-bold text-slate-400 uppercase tracking-widest mb-2">{t.articleBilingual.tag}</p>
+            <p className="text-[10px] font-bold text-slate-800uppercase tracking-widest mb-2">{t.articleBilingual.tag}</p>
             <h2 className="text-xl uppercase tracking-tighter">{t.articleBilingual.title}</h2>
           </div>
         </motion.div>
