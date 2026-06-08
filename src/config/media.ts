@@ -50,6 +50,8 @@ export const ACADEMY_MEDIA = {
       grade3Needlework: getImageUrl("grade_three_needlework_ssexnu"),
       pedagogicCoach:  getImageUrl("Pedagogic__coach_iaa3bq"),
       grade6:          getImageUrl("grade_6_q8nfy8"),
+      ictTeacher:      getImageUrl("ICT_teacher_ubm4qv"),
+      secretary:        getImageUrl("Secretary_r8rkbb"),
     },
 
     // Salles d'apprentissage, Technologie & Ateliers

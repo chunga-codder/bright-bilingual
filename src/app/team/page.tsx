@@ -10,7 +10,9 @@ import {
   Scissors, 
   Baby, 
   Smile, 
-  Compass
+  Compass,
+  FileText,
+  Monitor
 } from 'lucide-react';
 import { useLanguage } from '@/context/LanguageContext';
 import { ACADEMY_MEDIA } from '@/config/media';
@@ -99,6 +101,26 @@ export default function TeamPage() {
       icon: UserCheck,
       quoteFr: "INCULQUER L'EXCELLENCE ACADÉMIQUE ET OPTIMISER NOS PRATIQUES PÉDAGOGIQUES.",
       quoteEn: "MENTORING INSTRUCTIONAL EXCELLENCE AND ENHANCING SCHOOL-WIDE ACADEMIC SUCCESS."
+    },
+    {
+      id: 8,
+      name: "Grace Ache Makam",
+      roleFr: "SECRÉTAIRE",
+      roleEn: "SECRETARY",
+      image: ACADEMY_MEDIA.images.staff.secretary,
+      icon: FileText,
+      quoteFr: "ORGANISER LE FONCTIONNEMENT DE L'ÉCOLE ET SUPPORTER LES ÉLÈVES DANS LEURS APPRENTISSAGES.",
+      quoteEn: "ORGANIZING THE SCHOOL'S OPERATIONS AND SUPPORTING STUDENTS IN THEIR LEARNING JOURNEY."
+    },
+    {
+      id: 9,
+      name: "Sir Ramson",
+      roleFr: "ENSEIGNANT DE TECHNOLOGIE & INFORMATIQUE",
+      roleEn: "TECHNOLOGY & COMPUTER SCIENCE TEACHER",
+      image: ACADEMY_MEDIA.images.staff.ictTeacher,
+      icon: Monitor,
+      quoteFr: "PROMOUVOIR L'EXCELLENCE DANS L'ENSEIGNEMENT DE LA TECHNOLOGIE ET DE L'INFORMATIQUE.",
+      quoteEn: "PROMOTING EXCELLENCE IN TECHNOLOGY AND COMPUTER SCIENCE EDUCATION."
     }
   ];
 
